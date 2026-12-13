@@ -100,3 +100,20 @@
   background-image: radial-gradient(rgb(13 74 55 / 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
 }
+
+/* ---------- storybook home ---------- */
+.vis-dot { transition: background-color .4s ease; }
+.vis-dot.on { background: var(--c); }
+.vis-day-static .vis-day-pin { height: auto; padding-bottom: 3rem; }
+.vis-day-static .vis-step { position: relative; margin-bottom: 1rem; }
+.vis-day-static .vis-dot { display: none; }
+.vis-world svg { display: block; }
+.vis-flag { transform-box: fill-box; transform-origin: left center; }
+@media (prefers-reduced-motion: no-preference) {
+  .vis-flag { animation: visFlag 2.4s ease-in-out infinite; }
+  .vis-c1 { animation: visDrift 26s ease-in-out infinite alternate; }
+  .vis-c2 { animation: visDrift 34s ease-in-out -8s infinite alternate; }
+}
+@keyframes visFlag { 50% { transform: skewY(-6deg) scaleX(.92); } }
+@keyframes visDrift { to { transform: translateX(90px); } }
+.card { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
