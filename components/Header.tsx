@@ -30,7 +30,7 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-cream/80 shadow-[0_1px_0_rgb(22_36_30/0.06)] backdrop-blur-xl" : "bg-transparent"
+          scrolled ? "bg-paper shadow-[0_1px_0_rgb(27_20_64/0.1)]" : "bg-paper"
         }`}
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6">
