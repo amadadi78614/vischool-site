@@ -18,7 +18,7 @@ export function gradeFor(dob: string, year: number) {
   return { age, grade: BY_AGE[age] ?? null };
 }
 
-export function GradeFinder({ compact = false }: { compact?: boolean }) {
+export function GradeFinder({ compact = false, bare = false }: { compact?: boolean; bare?: boolean }) {
   const [dob, setDob] = useState("");
   const [year, setYear] = useState(SITE.admissionsYear);
   const years = [SITE.admissionsYear, SITE.admissionsYear + 1];
@@ -27,14 +27,18 @@ export function GradeFinder({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`card relative overflow-hidden ${compact ? "p-6" : "p-7 sm:p-9"}`}>
       <div className="dot-grid pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full opacity-70" aria-hidden />
-      <span className="eyebrow">Grade finder</span>
-      <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">Which grade will my child be in?</h3>
-      <p className="mt-2 max-w-md text-sm text-muted">
-        Enter your child&apos;s date of birth. We apply the national rule: the age your child turns by 30 June of the
-        year they start.
-      </p>
+      {!bare && (
+        <>
+          <span className="eyebrow">Grade finder</span>
+          <h3 className="mt-2 text-2xl font-semibold sm:text-3xl">Which grade will my child be in?</h3>
+          <p className="mt-2 max-w-md text-sm text-muted">
+            Enter your child&apos;s date of birth. We apply the national rule: the age your child turns by 30 June of the
+            year they start.
+          </p>
+        </>
+      )}
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto]">
+      <div className={`${bare ? "" : "mt-6 "}grid gap-3 sm:grid-cols-[1fr_auto]`}>
         <label className="block">
           <span className="label">Date of birth</span>
           <input
