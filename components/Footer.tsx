@@ -1,3 +1,4 @@
+import NomzSignature from "@/components/NomzSignature";
 import Link from "next/link";
 import { HOURS, NAV, SITE, fullAddress } from "@/lib/site";
 import { Logo } from "./Logo";
@@ -56,6 +57,7 @@ export function Footer() {
           <p>
             {SITE.registration} · EMIS {SITE.emis} · Enterprise No. {SITE.enterpriseNo}
           </p>
+          <NomzSignature label="Website by" size={34} className="text-sun" />
         </div>
       </div>
     </footer>
