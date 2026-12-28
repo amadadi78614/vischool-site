@@ -194,3 +194,28 @@
 @keyframes st-sway { 0%, 100% { transform: none; } 50% { transform: rotate(3deg); } }
 @keyframes st-wing { 0%, 88%, 100% { transform: none; } 91%, 97% { transform: rotate(-26deg); } 94% { transform: rotate(6deg); } }
 @keyframes st-blink { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+
+/* ---------- school check ---------- */
+.sc { min-height: 100svh; padding: 84px 0 1.25rem; display: flex; transition: background-color .5s ease; }
+.sc-in { width: 100%; max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; display: flex; flex-direction: column; }
+.sc-stage { flex: 1; display: grid; place-items: center; padding: 1.1rem 0; min-height: 200px; }
+.sc-start, .sc-ans, .sc-back { background: #fff; color: var(--color-ink); border-radius: 1.25rem; cursor: pointer; transition: transform .15s, background-color .2s, color .2s; }
+.sc-start { padding: 1.1rem .6rem; display: grid; gap: .2rem; } .sc-start b { font: 800 1.7rem/1 var(--font-display); }
+.sc-ans { min-height: 64px; padding: .5rem; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
+.sc-back { min-height: 44px; padding: 0 1rem; font-weight: 700; border-radius: 99px; }
+.sc-start:active, .sc-ans:active, .sc-tap:active { transform: scale(.96); }
+@media (hover: hover) { .sc-start:hover, .sc-ans:hover { box-shadow: inset 0 0 0 3px var(--color-ink); } }
+.sc :focus-visible { outline-color: var(--color-ink); }
+.sc-tap { position: relative; cursor: pointer; border-radius: 1.1rem; padding: .3rem; transition: transform .15s, background-color .2s; }
+.sc-tap.is-on { background: #fff; } .sc-box { background: rgb(255 255 255 / .55); padding: .9rem; }
+.sc-num { position: absolute; inset: 0; display: grid; place-items: center; font: 800 1.7rem/1 var(--font-display); animation: pop .35s both; }
+.sc-letter { background: rgb(255 255 255 / .55); font-size: 1.55rem; font-weight: 700; min-height: 46px; }
+.sc-letter.is-on { background: var(--color-ink); color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-draw { stroke-dasharray: 1; animation: sc-draw 4s ease-in-out infinite; }
+  .sc-water { animation: sc-water .8s linear infinite; }
+}
+@keyframes sc-draw { 0% { stroke-dashoffset: 1; } 60%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sc-water { to { stroke-dashoffset: -20; } }
+/* the chat button would sit on top of the answers */
+body:has(.sc) a[aria-label="Chat with the school on WhatsApp"] { display: none; }
