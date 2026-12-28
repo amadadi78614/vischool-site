@@ -40,7 +40,7 @@ export default function About() {
               nurturing environment where young minds can flourish.
             </p>
             <p>
-              As we expand into the Foundation Phase (Grade R – 3), our commitment remains the same: to offer a balanced
+              From Grade RR to Grade 3, our commitment remains the same: to offer a balanced
               education that combines academic excellence with strong moral and Islamic values.
             </p>
             <p className="font-display font-bold text-forest">

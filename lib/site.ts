@@ -44,8 +44,8 @@ export const CLOSED = ["2027-04-26", "2027-04-27", "2027-06-16", "2027-08-09"];
 // The five grades. "turns" is the age the child reaches by 30 June of the year they start.
 // CAPS, the national school curriculum, begins at Grade R; Grade RR is the year before it.
 export const GRADES = [
-  { name: "Grade RR", turns: 4, line: "The year before Grade R. Children get ready for school.", color: "#ffc22e", dark: false },
-  { name: "Grade R", turns: 5, line: "The first year of the national CAPS curriculum.", color: "#ff8f6e", dark: false },
+  { name: "Grade RR", turns: 4, line: "Learning through play: stories, songs, counting, drawing and sharing.", color: "#ffc22e", dark: false },
+  { name: "Grade R", turns: 5, line: "First sounds, numbers and patterns, as the CAPS curriculum begins.", color: "#ff8f6e", dark: false },
   { name: "Grade 1", turns: 6, line: "Mathematics, English Home Language and Life Skills.", color: "#7cc9f2", dark: false },
   { name: "Grade 2", turns: 7, line: "The same three subjects, one step further.", color: "#8fd9a3", dark: false },
   { name: "Grade 3", turns: 8, line: "The last year of the Foundation Phase, and of our school.", color: "#c9b0f3", dark: false },
@@ -76,7 +76,7 @@ export const CURRICULUM = [
     title: "Foundation Phase, Grade R to Grade 3",
     tone: "leaf",
     intro:
-      "Grade R to Grade 3 follow the National Curriculum and Assessment Policy Statement (CAPS) prescribed by the Department of Basic Education. Grade RR comes before it and gets children ready for Grade R.",
+      "Grade R to Grade 3 follow the National Curriculum and Assessment Policy Statement (CAPS) prescribed by the Department of Basic Education. Grade RR comes before it: children learn through play, stories, songs, counting and drawing.",
     items: [
       ["Mathematics", "Number sense, patterns and problem-solving."],
       ["Home Language (English)", "Reading, phonics, handwriting and listening skills."],
