@@ -30,6 +30,17 @@ export const HOURS = [
   { days: "Admin office", time: "Closes 14:00" },
 ];
 
+// Official public school terms (Government Gazette 52177 and 52178, 25 February 2025). Edit if the school's own dates differ.
+export const TERMS: [string, string][] = [
+  ["2026-10-13", "2026-12-09"],
+  ["2027-01-13", "2027-03-19"],
+  ["2027-04-06", "2027-06-25"],
+  ["2027-07-20", "2027-09-22"],
+  ["2027-10-05", "2027-12-08"],
+];
+// Weekdays inside a term on which school is closed.
+export const CLOSED = ["2027-04-26", "2027-04-27", "2027-06-16", "2027-08-09"];
+
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },

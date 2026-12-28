@@ -1,13 +1,6 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { WORKSHEETS } from "@/lib/site";
 import { IconArrow } from "@/components/Icons";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const TINT = ["#3b9fd6", "#ef6a4c", "#8b5cb4"];
 
@@ -46,39 +39,22 @@ function Sheet({ i }: { i: number }) {
 }
 
 export function WorksheetFan() {
-  const root = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const spread = innerWidth < 640 ? 70 : 96;
-    const to = { xPercent: -50, x: (i: number) => (i - 1) * spread, y: (i: number) => (i === 1 ? 0 : 16), rotate: (i: number) => (i - 1) * 12 };
-    const ctx = gsap.context(() => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { gsap.set(".vis-sheet", to); return; }
-      gsap.fromTo(".vis-sheet", { xPercent: -50, x: 0, y: 40, rotate: 0 }, {
-        ...to, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 90%", end: "top 40%", scrub: 0.6 },
-      });
-    }, el);
-    return () => ctx.revert();
-  }, []);
-
   const sheets = WORKSHEETS.slice(0, 3);
   return (
     <div className="relative overflow-hidden rounded-[2.5rem] bg-sand p-8 sm:p-14">
       <div className="dot-grid absolute inset-0 opacity-60" aria-hidden />
       <div className="relative grid gap-12 lg:grid-cols-2 lg:items-center">
         <div>
-          <span className="eyebrow">Worksheets</span>
-          <h2 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">Practice at home with our teachers&apos; worksheets</h2>
+          <h2 className="text-4xl font-extrabold leading-none sm:text-6xl">Practice at home with our teachers&apos; worksheets</h2>
           <p className="mt-4 text-lg text-muted">Printable worksheets for Grade RR to Grade 3, made by VIS teachers and aligned to CAPS. R10 each.</p>
           <Link href="/learning-shelf/" className="btn btn-primary mt-8">Browse worksheets <IconArrow /></Link>
         </div>
-        <div ref={root} className="relative mx-auto h-64 w-full max-w-sm sm:h-80">
+        <div className="fan relative mx-auto h-64 w-full max-w-sm sm:h-80">
           {sheets.map((w, i) => (
             <div
               key={w.id}
-              className="vis-sheet absolute left-1/2 top-2 w-40 rounded-2xl bg-white p-3 shadow-lift ring-1 ring-ink/5 sm:w-48"
-              style={{ zIndex: i === 1 ? 3 : 1, transform: "translateX(-50%)" }}
+              className="absolute left-1/2 top-2 w-40 rounded-2xl bg-white p-3 shadow-lift ring-1 ring-ink/5 sm:w-48"
+              style={{ zIndex: i === 1 ? 3 : 1 }}
             >
               <div className="h-1.5 w-10 rounded-full" style={{ background: TINT[i] }} />
               <div className="mt-2"><Sheet i={i} /></div>

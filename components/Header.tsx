@@ -11,13 +11,18 @@ export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [dark, setDark] = useState(path === "/");
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    const on = () => {
+      const book = document.querySelector<HTMLElement>(".book");
+      setDark(!!book && window.scrollY < book.offsetHeight - 76);
+      setScrolled(window.scrollY > 8);
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [path]);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -30,12 +35,12 @@ export function Header() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-cream/80 shadow-[0_1px_0_rgb(22_36_30/0.06)] backdrop-blur-xl" : "bg-transparent"
+          scrolled && !dark ? "bg-cream/90 shadow-[0_1px_0_rgb(22_36_30/0.06)] backdrop-blur-xl" : "bg-transparent"
         }`}
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6">
           <Link href="/" aria-label={`${SITE.name} home`} className="shrink-0">
-            <Logo />
+            <Logo light={dark} />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -45,7 +50,7 @@ export function Header() {
                 href={n.href}
                 aria-current={isActive(n.href) ? "page" : undefined}
                 className={`rounded-full px-4 py-2 text-[0.92rem] font-semibold transition ${
-                  isActive(n.href) ? "bg-forest text-white" : "text-ink/75 hover:bg-ink/5 hover:text-ink"
+                  isActive(n.href) ? (dark ? "bg-white/15 text-white" : "bg-forest text-white") : dark ? "text-white/85 hover:bg-white/10 hover:text-white" : "text-ink/75 hover:bg-ink/5 hover:text-ink"
                 }`}
               >
                 {n.label}
@@ -62,7 +67,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-soft ring-1 ring-ink/10 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink shadow-soft ring-1 ring-ink/10 lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
           >
@@ -110,7 +115,6 @@ export function Header() {
                 style={{ transitionDelay: open ? `${i * 30}ms` : "0ms" }}
               >
                 {n.label}
-                <span className="text-base opacity-50">0{i + 1}</span>
               </Link>
             ))}
           </nav>

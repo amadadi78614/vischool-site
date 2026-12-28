@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { SITE, waLink } from "@/lib/site";
+import { CLOSED, SITE, TERMS, waLink } from "@/lib/site";
 import { IconWhatsApp } from "./Icons";
 
 /** Current time in South Africa, regardless of the visitor's own timezone. */
@@ -43,29 +43,36 @@ export function OpenStatus({ dark = false }: { dark?: boolean }) {
   if (!mounted) return null;
 
   const { day, mins } = saNow();
+  const iso = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Johannesburg" }).format(d);
+  const inTerm = (d: string) => TERMS.some(([a, b]) => d >= a && d <= b);
+  const isOpen = (d: Date) => { const s = iso(d), w = new Date(s + "T12:00:00Z").getUTCDay(); return w > 0 && w < 6 && inTerm(s) && !CLOSED.includes(s); };
+  const today = new Date();
   const start = 7 * 60 + 30;
   const end = day === 5 ? 11 * 60 + 30 : 13 * 60 + 30;
   const office = 14 * 60;
-  const weekday = day >= 1 && day <= 5;
+  const openToday = isOpen(today);
 
   let label: string;
-  let tone: "green" | "amber" | "grey";
-  if (weekday && mins >= start && mins < end) {
+  let tone: "green" | "amber" | "grey" = "grey";
+  if (openToday && mins >= start && mins < end) {
     label = "School is in session";
     tone = "green";
-  } else if (weekday && mins >= end && mins < office) {
-    label = "Admin office open until 14:00";
+  } else if (openToday && mins >= end && mins < office) {
+    label = "Office open until 14:00";
     tone = "amber";
   } else {
-    const nextDay = weekday && mins < start ? "today" : day >= 1 && day <= 4 ? "tomorrow" : "Monday";
-    label = `Closed · opens ${nextDay} 07:30`;
-    tone = "grey";
+    let n = openToday && mins < start ? 0 : 1;
+    while (n < 60 && !isOpen(new Date(today.getTime() + n * 864e5))) n++;
+    if (n >= 60) return null; // no term dates loaded: say nothing rather than guess
+    const next = new Date(today.getTime() + n * 864e5);
+    const when = n === 0 ? "today" : n === 1 ? "tomorrow" : new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", weekday: "short", day: "numeric", month: "short" }).format(next);
+    label = inTerm(iso(today)) ? `Closed, opens ${when} 07:30` : `School holidays, back ${when}`;
   }
-  const dot = { green: "bg-emerald-500", amber: "bg-sun", grey: "bg-ink/30" }[tone];
+  const dot = { green: "bg-emerald-500", amber: "bg-sun", grey: dark ? "bg-white/60" : "bg-ink/30" }[tone];
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold ${
+      className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold ${
         dark ? "bg-white/10 text-white ring-1 ring-white/15" : "bg-white text-ink ring-1 ring-ink/10"
       }`}
     >
