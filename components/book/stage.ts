@@ -58,7 +58,9 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   // leaf j: its front is the wall of spread j-1, its back is the floor of spread j
   const leaves: THREE.Group[] = [];
   const mats: THREE.Material[] = [paper, white];
+  const breathe = () => new Promise<void>((r) => setTimeout(r, 0)); // build in small steps so the page never locks up
   for (let j = 0; j <= N; j++) {
+    await breathe();
     const g = new THREE.Group(), body = new THREE.Mesh(leafGeo, white); body.castShadow = body.receiveShadow = true; g.add(body);
     if (j > 0) { const m = new THREE.MeshLambertMaterial({ map: tex(px, py, SPREADS[j - 1].wall) }); mats.push(m); const f = new THREE.Mesh(face, m); f.position.z = 0.012; f.receiveShadow = true; g.add(f); }
     if (j < N) { const m = new THREE.MeshLambertMaterial({ map: tex(px, py, (c, w, h) => { c.translate(w, h); c.rotate(Math.PI); SPREADS[j].floor(c, w, h); }) }); mats.push(m); const f = new THREE.Mesh(face, m); f.rotation.y = Math.PI; f.position.z = -TH - 0.012; f.receiveShadow = true; g.add(f); }
@@ -78,15 +80,17 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   lid.add(lidBody, artMesh); book.add(base, lid);
 
   // pop-ups
-  const pops = SPREADS.map((sp) => {
+  const pops: { g: THREE.Group; items: { o: THREE.Group; d: number; i: number; ph: number }[] }[] = [];
+  for (const sp of SPREADS) {
+    await breathe();
     const g = new THREE.Group(); book.add(g);
-    return { g, items: sp.pieces.map((p, i) => {
+    pops.push({ g, items: sp.pieces.map((p, i) => {
       const o = new THREE.Group();
       if (p.layers.length) { const m = new THREE.Mesh(pieceGeo(p), paper); m.castShadow = m.receiveShadow = true; o.add(m); }
       p.prints?.forEach((r) => { const k = 150; const m = new THREE.MeshLambertMaterial({ map: tex(Math.round(r.w * k), Math.round(r.h * k), r.draw), transparent: true, alphaTest: 0.05 }); mats.push(m); const q = new THREE.Mesh(new THREE.PlaneGeometry(r.w, r.h), m); q.position.set(r.x, r.y, r.z ?? 0.1); q.receiveShadow = true; o.add(q); });
       o.position.x = p.x; g.add(o); return { o, d: p.d, i, ph: i * 1.7 };
-    }) };
-  });
+    }) });
+  }
 
   let cur = 0, target = 0, lidA = opts.reduced ? 1 : 0, opening = false, wob = 0, raf = 0, last = 0, seen = true, dead = false;
   const ptr = { x: 0, y: 0, cx: 0, cy: 0 };
@@ -134,7 +138,7 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
     cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, cy + Math.sin(pitch) * dist, 2.2 + Math.cos(yaw) * Math.cos(pitch) * dist);
     cam.lookAt(0, cy, 2.2);
   };
-  let slow = 0;
+  let slow = 0, level = 0;
   const tick = (now: number) => {
     raf = 0; if (dead) return;
     const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016), gap = last ? now - last : 0; last = now;
@@ -145,8 +149,9 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
     if (wob > 0.01) { wob *= Math.exp(-dt * 3.2); busy = moved = true; } else if (wob) { wob = 0; moved = true; }
     const ex = ptr.x - ptr.cx, ey = ptr.y - ptr.cy;
     if (Math.abs(ex) + Math.abs(ey) > 0.002) { const k = 1 - Math.exp(-dt * 5); ptr.cx += ex * k; ptr.cy += ey * k; busy = true; }
-    if (gap > 34 && gap < 200) { if (++slow > 24 && Math.min(dprCap, devicePixelRatio || 1) > 1) { dprCap = Math.max(1, dprCap - 0.25); slow = 0; size(); } } else if (slow) slow -= 0.5;
-    pose(now); frame(); odd = !odd; if (first || (moved && (odd || !busy))) renderer.shadowMap.needsUpdate = true; first = false;
+    // slow device: first shadows wait until the page has settled, then the picture is drawn a little smaller
+    if (gap > 30) { if (++slow > 14 && level < 3) { level++; slow = 0; if (level > 1) { dprCap = Math.max(0.75, Math.min(dprCap, devicePixelRatio || 1) - 0.25); size(); } } } else if (slow > 0) slow -= 0.25;
+    pose(now); frame(); odd = !odd; if (first || (moved && ((odd && !level) || !busy))) renderer.shadowMap.needsUpdate = true; first = false;
     renderer.render(scene, cam);
     if (busy && seen) wake(); else last = 0;
   };
