@@ -21,7 +21,7 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   scene.add(new THREE.HemisphereLight("#ffffff", "#eadfce", 2.35));
   const sun = new THREE.DirectionalLight("#fff6e6", 2.45);
   sun.position.set(-6, 13, 12); sun.target.position.set(0, 1, 2.4); sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(small ? 1024 : 2048);
+  sun.shadow.mapSize.setScalar(small ? 1024 : 1536);
   Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -7, near: 3, far: 32 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
   scene.add(sun, sun.target);
@@ -122,7 +122,8 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
 
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-    renderer.setPixelRatio(Math.min(dprCap, devicePixelRatio || 1)); renderer.setSize(w, h, false);
+    const r = Math.min(dprCap, devicePixelRatio || 1);
+    if (canvas.width !== Math.floor(w * r) || canvas.height !== Math.floor(h * r)) { renderer.setPixelRatio(r); renderer.setSize(w, h, false); }
     cam.aspect = w / h; cam.updateProjectionMatrix(); wake();
   };
   const frame = () => {
@@ -143,13 +144,13 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
     if (wob > 0.01) { wob *= Math.exp(-dt * 3.2); busy = moved = true; } else if (wob) { wob = 0; moved = true; }
     const ex = ptr.x - ptr.cx, ey = ptr.y - ptr.cy;
     if (Math.abs(ex) + Math.abs(ey) > 0.002) { const k = 1 - Math.exp(-dt * 5); ptr.cx += ex * k; ptr.cy += ey * k; busy = true; }
-    if (gap > 34 && gap < 200) { if (++slow > 24 && dprCap > 1) { dprCap = Math.max(1, dprCap - 0.25); slow = 0; size(); } } else if (slow) slow -= 0.5;
-    pose(now); frame(); if (moved || first) renderer.shadowMap.needsUpdate = true; first = false;
+    if (gap > 34 && gap < 200) { if (++slow > 24 && Math.min(dprCap, devicePixelRatio || 1) > 1) { dprCap = Math.max(1, dprCap - 0.25); slow = 0; size(); } } else if (slow) slow -= 0.5;
+    pose(now); frame(); odd = !odd; if (first || (moved && (odd || !busy))) renderer.shadowMap.needsUpdate = true; first = false;
     renderer.render(scene, cam);
     if (busy && seen) wake(); else last = 0;
   };
-  let first = true;
-  const wake = () => { if (!raf && seen && !dead) raf = requestAnimationFrame(tick); };
+  let first = true, warming = false, odd = false;
+  const wake = () => { if (!raf && seen && !dead && !warming) raf = requestAnimationFrame(tick); };
 
   const onPtr = (e: PointerEvent) => { if (e.pointerType !== "mouse" || opts.reduced) return; ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; wake(); };
   const onTap = () => { if (!opts.reduced) { wob = 1; wake(); } };
@@ -160,12 +161,18 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   // upload every page and shape now, one spread at a time, so the first scroll does not stall
   size(); pose(0); frame();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  await renderer.compileAsync(scene, cam);
+  warming = true;
   for (const m of mats) { const map = (m as THREE.MeshLambertMaterial).map; if (map) { renderer.initTexture(map); await new Promise((r) => setTimeout(r, 0)); } }
-  const keep = cur; const la = lidA; lidA = 1; const probe = new THREE.WebGLRenderTarget(8, 8);
-  renderer.setRenderTarget(probe);
-  for (let k = 0; k < N; k++) { cur = k; pose(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam); await new Promise((r) => setTimeout(r, 0)); }
-  renderer.setRenderTarget(null); probe.dispose(); cur = keep; lidA = la;
+  // Rehearse on the real canvas while it is still hidden: every page upright, then every page half turned.
+  // Rendering to a target instead would prepare a different version of each shader and stall the first scroll.
+  const la = lidA, gl = renderer.getContext(), pixel = new Uint8Array(4); lidA = 1;
+  for (let k = 0; k < N; k++) for (const h of [0, 0.5]) {
+    if (dead || k + h > N - 1) break;
+    cur = k + h; pose(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); // wait for the graphics chip to finish, now rather than later
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  warming = false; cur = target; lidA = la; pose(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
   opts.onReady(); wake();
 
   return {
