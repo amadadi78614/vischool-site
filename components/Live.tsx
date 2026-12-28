@@ -66,7 +66,7 @@ export function OpenStatus({ dark = false }: { dark?: boolean }) {
     if (n >= 60) return null; // no term dates loaded: say nothing rather than guess
     const next = new Date(today.getTime() + n * 864e5);
     const when = n === 0 ? "today" : n === 1 ? "tomorrow" : new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", weekday: "short", day: "numeric", month: "short" }).format(next);
-    label = inTerm(iso(today)) ? `Closed, opens ${when} 07:30` : `School holidays, back ${when}`;
+    label = inTerm(iso(today)) ? `Closed, opens ${when} 07:30` : `Holidays, back ${when.replace(/^\w+, /, "")}`;
   }
   const dot = { green: "bg-emerald-500", amber: "bg-sun", grey: dark ? "bg-white/60" : "bg-ink/30" }[tone];
 

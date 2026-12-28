@@ -11,12 +11,16 @@ export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [solid, setSolid] = useState("");
   const [dark, setDark] = useState(NAV.some((n) => n.href.replace(/\/$/, "") === path?.replace(/\/$/, "")));
 
   useEffect(() => {
     const on = () => {
       const book = document.querySelector<HTMLElement>(".book, .paper-hero");
       setDark(!!book && window.scrollY < book.offsetHeight - 76);
+      // once the scene slides up under the logo, the header takes that page's colour
+      const pin = book?.classList.contains("book") && !book.classList.contains("book-flat") ? book.offsetHeight - window.innerHeight : 0;
+      setSolid(book && window.scrollY > pin + 8 ? getComputedStyle(book).backgroundColor : "");
       setScrolled(window.scrollY > 8);
     };
     on();
@@ -37,6 +41,7 @@ export function Header() {
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled && !dark ? "bg-cream/90 shadow-[0_1px_0_rgb(22_36_30/0.06)] backdrop-blur-xl" : "bg-transparent"
         }`}
+        style={dark && solid ? { backgroundColor: solid } : undefined}
       >
         <div className="container-x flex h-[76px] items-center justify-between gap-6">
           <Link href="/" aria-label={`${SITE.name} home`} className="shrink-0">

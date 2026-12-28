@@ -53,7 +53,7 @@ export function SchoolBook() {
   };
 
   return (
-    <section ref={root} className={`book ${flat ? "book-flat" : ""}`} aria-label="A day at Valencia Islamic School" style={{ ["--bg" as string]: DAY[at].bg }}>
+    <section ref={root} className={`book ${flat ? "book-flat" : ""}`} aria-label="A day at Valencia Islamic School" data-chapter={at > 0 && !flat} style={{ ["--bg" as string]: DAY[at].bg }}>
       <div className="book-pin">
         <canvas ref={cv} className="book-canvas" aria-hidden="true" />
         {flat && <img src="/book.webp" alt="" className="book-still" />}
@@ -77,8 +77,8 @@ export function SchoolBook() {
           {DAY.slice(1).map((s, k) => (
             <div key={s.title} className="book-panel" data-on={at === k + 1 || flat}>
               <p className="text-lg font-bold text-sun sm:text-xl">{s.time}</p>
-              <h2 className="mt-1 text-[2.1rem] font-extrabold leading-none sm:text-6xl lg:text-[3.4rem] xl:text-[3.8rem]">{s.title}</h2>
-              <p className="mt-3 max-w-md text-base leading-relaxed text-white/85 sm:mt-5 sm:text-xl">{s.text}</p>
+              <h2 className="mt-1 text-[2.5rem] font-extrabold leading-none sm:text-6xl lg:text-[3.4rem] xl:text-[3.8rem]">{s.title}</h2>
+              <p className="mt-3 max-w-md text-lg leading-relaxed text-white/85 sm:mt-5 sm:text-xl">{s.text}</p>
               {k === DAY.length - 2 && !flat && <Link href="/admissions/#enquire" className="btn btn-sun mt-5 sm:mt-7">Enquire for {SITE.admissionsYear} <IconArrow /></Link>}
             </div>
           ))}
