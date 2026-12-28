@@ -2,14 +2,15 @@
 // which is how a real 90 degree pop-up works. Nothing is drawn while nothing moves.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { SPREADS, type Piece } from "./scenes";
+import type { Piece, Spread } from "./scenes";
 
-const W = 10, D = 6.4, TH = 0.05, N = SPREADS.length;
+const W = 10, D = 6.4, TH = 0.05;
 const HALF = Math.PI / 2;
 
 export type Stage = { set: (p: number) => void; open: () => void; dispose: () => void };
 
-export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: boolean; onReady: () => void }): Promise<Stage> {
+export async function createStage(canvas: HTMLCanvasElement, SPREADS: Spread[], opts: { reduced: boolean; onReady: () => void }): Promise<Stage> {
+  const N = SPREADS.length;
   performance.mark("book-start");
   await Promise.all([document.fonts.load('800 40px "Gabarito Variable"'), new Promise((r) => setTimeout(r, 0))]).catch(() => {});
   const small = innerWidth < 768;
@@ -151,11 +152,11 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
     if (Math.abs(ex) + Math.abs(ey) > 0.002) { const k = 1 - Math.exp(-dt * 5); ptr.cx += ex * k; ptr.cy += ey * k; busy = true; }
     // slow device: first shadows wait until the page has settled, then the picture is drawn a little smaller
     if (gap > 30) { if (++slow > 14 && level < 3) { level++; slow = 0; if (level > 1) { dprCap = Math.max(0.75, Math.min(dprCap, devicePixelRatio || 1) - 0.25); size(); } } } else if (slow > 0) slow -= 0.25;
-    pose(now); frame(); odd = !odd; if (first || (moved && ((odd && !level) || !busy))) renderer.shadowMap.needsUpdate = true; first = false;
+    pose(now); frame(); odd = !odd; if (moved || first) stale = true; if (stale && (first || !busy || (odd && !level))) { renderer.shadowMap.needsUpdate = true; stale = false; } first = false;
     renderer.render(scene, cam);
     if (busy && seen) wake(); else last = 0;
   };
-  let first = true , odd = false;
+  let stale = true, first = true , odd = false;
   const wake = () => { if (!raf && seen && !dead) raf = requestAnimationFrame(tick); };
 
   const onPtr = (e: PointerEvent) => { if (e.pointerType !== "mouse" || opts.reduced) return; ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; wake(); };
@@ -168,7 +169,7 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   size(); pose(0); frame();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
   // Show the first spread as soon as it is ready, then rehearse the rest in the gaps while the visitor reads.
-  // Each rehearsal is drawn into one corner pixel and the real picture is drawn over it before the browser shows either.
+  // Each rehearsal is drawn and the real picture is drawn over it before the browser shows either.
   // (An off-screen target would prepare a different version of each shader and stall the first scroll.)
   performance.mark("book-built");
   renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
@@ -177,12 +178,14 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   const rest = () => new Promise<void>((r) => ("requestIdleCallback" in window ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, 60)));
   const rehearse = async () => {
     await new Promise((r) => setTimeout(r, opts.reduced ? 200 : 1700)); // let the book finish opening
-    for (const k of [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6]) {
+    const gl = renderer.getContext(), px1 = new Uint8Array(4);
+    for (let k = 0.5; k <= N - 1; k += 0.5) {
       await rest(); if (dead) return;
       if (opening && lidA < 1) continue;
-      const c = cur, sz = renderer.getDrawingBufferSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
-      cur = k; pose(0); renderer.setViewport(0, 0, 2 / pr, 2 / pr); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
-      cur = c; pose(performance.now()); renderer.setViewport(0, 0, sz.x / pr, sz.y / pr); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+      const c = cur;
+      cur = k; pose(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1); // make the graphics chip finish now, not on the first scroll
+      cur = c; pose(performance.now()); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
     }
     performance.mark("book-all");
   };

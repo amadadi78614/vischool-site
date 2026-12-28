@@ -1,17 +1,11 @@
 import Link from "next/link";
-import { CURRICULUM, SITE, fullAddress } from "@/lib/site";
+import { CURRICULUM, JOIN_STEPS, SITE, fullAddress } from "@/lib/site";
 import { GradeFinder } from "@/components/GradeFinder";
 import { SchoolBook } from "@/components/book/SchoolBook";
 import { WorksheetFan } from "@/components/home/WorksheetFan";
 import { IconArrow, IconPhone } from "@/components/Icons";
 
 const TINT = { leaf: "bg-[#d9f3df]", plum: "bg-[#e9dcfb]", sky: "bg-[#d5edfb]" } as const;
-
-const JOIN = [
-  ["Send an enquiry", "It takes under a minute and goes straight to the office."],
-  ["The office contacts you", "You get the current fees and the next steps for your child's grade."],
-  ["Bring the documents", "Birth certificate, immunisation card, latest report if there is one, and a parent or guardian ID."],
-];
 
 export default function Home() {
   return (
@@ -70,8 +64,8 @@ export default function Home() {
       <section className="py-20 sm:py-28">
         <div className="container-x">
           <h2 className="max-w-3xl text-4xl font-extrabold leading-none sm:text-6xl">How to join for {SITE.admissionsYear}</h2>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-8">
-            {JOIN.map(([t, d], i) => (
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            {JOIN_STEPS.map(([t, d], i) => (
               <li key={t}>
                 <span className="grid h-12 w-12 place-items-center rounded-full bg-sun font-display text-xl font-extrabold">{i + 1}</span>
                 <h3 className="mt-4 text-2xl font-bold">{t}</h3>

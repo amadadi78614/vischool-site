@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HOURS, SITE, fullAddress, waLink } from "@/lib/site";
-import { PageHero } from "@/components/Section";
+import { PaperHero } from "@/components/book/PaperHero";
 import { OpenStatus } from "@/components/Live";
-import { IconArrow, IconClock, IconMail, IconPhone, IconPin, IconWhatsApp } from "@/components/Icons";
+import { IconArrow, IconMail, IconPhone, IconWhatsApp } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -13,70 +13,38 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   const mapQ = encodeURIComponent(`${fullAddress}, South Africa`);
-  const cards = [
-    { Icon: IconPhone, k: "Call", v: SITE.phoneDisplay, href: `tel:${SITE.phoneIntl}`, tone: "bg-leaf/10 text-leaf" },
-    { Icon: IconWhatsApp, k: "WhatsApp", v: "Message the office", href: waLink(`Hello ${SITE.short}, `), tone: "bg-[#25D366]/15 text-[#128C4B]" },
-    { Icon: IconMail, k: "Email", v: SITE.email, href: `mailto:${SITE.email}`, tone: "bg-sky/10 text-sky" },
-  ];
-
   return (
     <>
-      <PageHero eyebrow="Contact" title="We'd love to hear from you" intro="Call, WhatsApp or email the office, or visit us in Valencia Park.">
-        <div className="mt-6"><OpenStatus /></div>
-      </PageHero>
-
-      <section className="pb-24 sm:pb-32">
-        <div className="container-x grid gap-6 lg:grid-cols-[1fr_1.3fr]">
-          <div className="min-w-0 space-y-4">
-            {cards.map(({ Icon, k, v, href, tone }) => (
-              <a key={k} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"
-                className="reveal card group flex items-center gap-5 p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
-                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${tone}`}><Icon className="h-6 w-6" /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold text-muted">{k}</span>
-                  <span className="block break-words font-display text-xl font-semibold">{v}</span>
-                </span>
-                <IconArrow className="h-5 w-5 text-muted transition group-hover:translate-x-1" />
-              </a>
-            ))}
-
-            <div className="reveal card p-6">
-              <p className="flex items-center gap-2 text-sm font-semibold text-muted"><IconClock /> School hours</p>
-              <ul className="mt-3 space-y-2">
-                {HOURS.map((h) => (
-                  <li key={h.days} className="flex justify-between border-b border-ink/5 pb-2 last:border-0">
-                    <span>{h.days}</span><span className="font-semibold">{h.time}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="reveal card min-w-0 overflow-hidden">
-            <iframe
-              title={`Map to ${SITE.name}`}
-              src={`https://maps.google.com/maps?q=${mapQ}&z=15&output=embed`}
-              className="h-[380px] w-full border-0 lg:h-[460px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <div className="flex flex-wrap items-center justify-between gap-4 p-6">
-              <p className="flex items-start gap-3">
-                <IconPin className="mt-1 h-5 w-5 text-coral" />
-                <span><b className="block font-display text-lg">{SITE.address.street}</b>{SITE.address.suburb}, {SITE.address.city}, {SITE.address.postalCode}</span>
-              </p>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${mapQ}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                Directions <IconArrow />
-              </a>
-            </div>
-          </div>
+      <PaperHero scene="contact" title="We'd love to hear from you" intro="Call, WhatsApp or email the office, or visit us in Valencia Park.">
+        <div className="mt-5"><OpenStatus dark /></div>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <a href={`tel:${SITE.phoneIntl}`} className="btn btn-sun"><IconPhone /> {SITE.phoneDisplay}</a>
+          <a href={waLink(`Hello ${SITE.short}, `)} target="_blank" rel="noopener noreferrer" className="btn text-white ring-2 ring-inset ring-white/50 hover:ring-white"><IconWhatsApp className="h-5 w-5" /> WhatsApp</a>
+          <a href={`mailto:${SITE.email}`} className="btn text-white ring-2 ring-inset ring-white/50 hover:ring-white"><IconMail /> {SITE.email}</a>
         </div>
+      </PaperHero>
 
-        <div className="container-x mt-10">
-          <div className="reveal flex flex-col items-start justify-between gap-4 rounded-3xl bg-sand p-8 sm:flex-row sm:items-center">
-            <p className="font-display text-2xl font-semibold">Looking for a place for {SITE.admissionsYear}?</p>
-            <Link href="/admissions/#enquire" className="btn btn-primary">Start an enquiry <IconArrow /></Link>
-          </div>
+      <section className="grid lg:grid-cols-2">
+        <div className="bg-paper px-5 py-16 sm:px-12 sm:py-24 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))]">
+          <h2 className="text-4xl font-extrabold leading-none sm:text-5xl">Find us</h2>
+          <address className="mt-5 text-xl not-italic leading-relaxed">
+            <b>{SITE.address.street}</b><br />{SITE.address.suburb}, {SITE.address.city}<br />{SITE.address.province}, {SITE.address.postalCode}
+          </address>
+          <a href={`https://www.google.com/maps/dir/?api=1&destination=${mapQ}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7 !px-7 !py-3.5">Get directions <IconArrow /></a>
+          <h2 className="mt-14 text-4xl font-extrabold leading-none sm:text-5xl">School hours</h2>
+          <dl className="mt-5 max-w-md divide-y divide-ink/15 border-y border-ink/15 text-lg">
+            {HOURS.map((h) => (
+              <div key={h.days} className="flex justify-between gap-4 py-3.5"><dt>{h.days}</dt><dd className="font-bold">{h.time}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <iframe title={`Map to ${SITE.name}`} src={`https://maps.google.com/maps?q=${mapQ}&z=15&output=embed`} className="h-[420px] w-full border-0 bg-sand lg:h-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      </section>
+
+      <section className="bg-sun py-14 sm:py-20">
+        <div className="container-x flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <h2 className="text-3xl font-extrabold leading-none sm:text-5xl">Looking for a place for {SITE.admissionsYear}?</h2>
+          <Link href="/admissions/#enquire" className="btn btn-primary !px-7 !py-3.5">Start an enquiry <IconArrow /></Link>
         </div>
       </section>
     </>

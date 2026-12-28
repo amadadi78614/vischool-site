@@ -88,14 +88,14 @@ export function Shelf() {
         <div className="flex flex-wrap gap-2">
           {grades.map((g) => (
             <button key={g} type="button" onClick={() => setGrade(g)}
-              className={`chip ${grade === g ? "bg-forest text-white ring-forest" : "bg-white hover:bg-sand"}`}>
+              className={`chip min-h-11 ${grade === g ? "bg-forest text-white ring-forest" : "bg-white hover:bg-sand"}`}>
               {g}
             </button>
           ))}
           <span className="mx-1 hidden w-px bg-ink/10 sm:block" />
           {subjects.map((s) => (
             <button key={s} type="button" onClick={() => setSubject(s)}
-              className={`chip ${subject === s ? "bg-ink text-white ring-ink" : "bg-white hover:bg-sand"}`}>
+              className={`chip min-h-11 ${subject === s ? "bg-ink text-white ring-ink" : "bg-white hover:bg-sand"}`}>
               {s}
             </button>
           ))}
@@ -119,13 +119,13 @@ export function Shelf() {
             <article key={w.id} className="group card flex flex-col p-3 transition duration-300 hover:-translate-y-1 hover:shadow-lift">
               <Cover w={w} />
               <div className="flex flex-1 flex-col p-3 pt-4">
-                <p className={`text-xs font-bold uppercase tracking-wider ${t.fg}`}>{w.subject}</p>
-                <h3 className="mt-1 text-xl font-semibold">{w.title}</h3>
-                <p className="mt-1.5 flex-1 text-sm text-muted">{w.description}</p>
+                <p className={`text-sm font-bold ${t.fg}`}>{w.subject}</p>
+                <h3 className="mt-1 text-2xl font-bold">{w.title}</h3>
+                <p className="mt-1.5 flex-1 text-muted">{w.description}</p>
                 <div className="mt-4 flex items-center justify-between">
                   <span className="font-display text-2xl font-semibold">R{w.price}</span>
                   <button type="button" onClick={() => toggle(w.id)}
-                    className={`btn !px-4 !py-2 text-sm ${inCart ? "bg-leaf text-white" : "btn-primary"}`}>
+                    className={`btn !px-5 !py-2.5 ${inCart ? "bg-leaf text-white" : "btn-primary"}`}>
                     {inCart ? (<><IconCheck /> Added</>) : "Add"}
                   </button>
                 </div>

@@ -179,3 +179,77 @@ export const SPREADS: Spread[] = [
     ],
   },
 ];
+
+/* ---- one scene for each inner page ---- */
+const flower = (h: number, c: string): Layer[] => [L(rect(-0.05, 0, 0.1, h, 0.02), C.green), L(poly([[0.03, h * 0.25], [0.42, h * 0.5], [0.05, h * 0.45]]), C.mint, 0.02), ...Array.from({ length: 6 }, (_, i) => { const a = (i * Math.PI) / 3; return L(circ(Math.cos(a) * 0.2, h + Math.sin(a) * 0.2, 0.15), c, 0.04); }), L(circ(0, h, 0.14), C.sun, 0.09)];
+const sheetOf = (c: string): Layer[] => [L(rect(-1.15, 0, 2.3, 3.1, 0.1), C.paper), L(rect(-0.95, 2.6, 1.3, 0.24, 0.06), c, 0.05), L(rect(0.55, 2.6, 0.4, 0.24, 0.06), C.sun, 0.05)];
+const sums: Print["draw"] = (g, w, h) => { g.fillStyle = C.navy; g.textAlign = "left"; g.textBaseline = "middle"; g.font = font(h * 0.165, 700); ["2 + 3 =", "4 + 1 =", "5 + 2 ="].forEach((t, i) => { const y = h * (0.18 + i * 0.32); g.fillText(t, w * 0.02, y); g.strokeStyle = C.sky; g.lineWidth = h * 0.02; g.strokeRect(w * 0.72, y - h * 0.11, w * 0.24, h * 0.21); }); };
+const trace: Print["draw"] = (g, w, h) => { g.font = font(h * 0.36, 700); g.textAlign = "center"; g.textBaseline = "middle"; ["Aa", "Bb"].forEach((t, i) => { const y = h * (0.25 + i * 0.48); g.fillStyle = i ? "#d9c6f5" : C.plum; g.fillText(t, w / 2, y); g.fillStyle = "#c9d2d6"; g.fillRect(w * 0.06, y + h * 0.17, w * 0.88, h * 0.012); }); };
+const shapes: Print["draw"] = (g, w, h) => { const r = h * 0.15; [[0.27, 0.24, C.coral, 0], [0.73, 0.24, C.sky, 1], [0.27, 0.72, C.green, 2], [0.73, 0.72, C.sun, 0]].forEach(([x, y, c, k]) => { g.strokeStyle = c as string; g.lineWidth = h * 0.03; g.beginPath(); const X = w * (x as number), Y = h * (y as number); if (k === 0) g.arc(X, Y, r, 0, 7); else if (k === 1) g.rect(X - r, Y - r, r * 2, r * 2); else { g.moveTo(X, Y - r); g.lineTo(X + r, Y + r); g.lineTo(X - r, Y + r); g.closePath(); } g.stroke(); }); };
+
+export const PAGES: Record<"about" | "academics" | "admissions" | "worksheets" | "contact", Spread> = {
+  about: { // the school's tree, full size
+    wall: (g, w, h) => { fill(g, w, h, "#ffd873", "#fff1c4"); g.save(); g.translate(w / 2, h * 0.5); g.fillStyle = "rgba(255,255,255,.38)"; for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.beginPath(); g.moveTo(0, 0); g.lineTo(w, -w * 0.08); g.lineTo(w, w * 0.08); g.fill(); } g.restore(); hills(g, w, h, 0.76, "#a9dcab", 0.04, 1); },
+    floor: (g, w, h) => { lawn("#6fc067", "#7bca70")(g, w, h); g.fillStyle = "#5bad58"; g.beginPath(); g.ellipse(w / 2, h * 0.28, w * 0.27, h * 0.14, 0, 0, 7); g.fill(); },
+    pieces: [
+      pieceOf(0.6, 0, [L(wave(10, [1.4, 0.9, 1.7, 1.2, 1.9, 1.1]), "#4fae6f")]),
+      pieceOf(1.45, 0, tree(4.85)),
+      pieceOf(2.7, -3.75, bush(0.55, C.green, C.mint)), pieceOf(2.5, 3.9, bush(0.62, C.green, C.mint)),
+      pieceOf(3.3, 2.7, [L(rect(-1.1, 0, 0.16, 0.72, 0.02), C.wood), L(rect(0.94, 0, 0.16, 0.72, 0.02), C.wood), L(rect(-1.25, 0.6, 2.5, 0.16, 0.04), C.coral, 0.1), L(rect(-1.25, 0.98, 2.5, 0.2, 0.05), C.coral, 0.03), L(rect(-1.25, 1.27, 2.5, 0.2, 0.05), C.coral, 0.03), L(rect(-0.95, 0.6, 0.12, 0.85, 0.02), C.wood), L(rect(0.83, 0.6, 0.12, 0.85, 0.02), C.wood)]),
+      ...([[-3.9, 4.6, 0.95, C.pink], [-3.1, 5.0, 0.7, C.coral], [-2.3, 4.6, 0.9, C.plum], [1.5, 5.0, 0.7, C.sky], [2.4, 4.8, 0.95, C.pink], [3.3, 5.1, 0.65, C.plum], [4.1, 4.7, 0.9, C.coral]] as [number, number, number, string][]).map(([x, d, h, c]) => pieceOf(d, x, flower(h, c))),
+    ],
+  },
+  academics: { // the classroom
+    wall: (g, w, h) => { fill(g, w, h, "#ffe9c9"); g.fillStyle = "#ffdca8"; for (let i = 0; i < 20; i += 2) g.fillRect((w * i) / 20, 0, w / 20, h); g.fillStyle = "#f2b35c"; g.fillRect(0, h * 0.8, w, h * 0.03); },
+    floor: (g, w, h) => { fill(g, w, h, "#e8a75f"); g.strokeStyle = "#d8944a"; g.lineWidth = w / 260; for (let i = 1; i < 9; i++) { g.beginPath(); g.moveTo(0, (h * i) / 9); g.lineTo(w, (h * i) / 9); g.stroke(); } g.fillStyle = "#3aa5e8"; g.beginPath(); g.ellipse(w / 2, h * 0.66, w * 0.38, h * 0.25, 0, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = w / 120; g.stroke(); },
+    pieces: [
+      pieceOf(0.35, 0, Array.from({ length: 11 }, (_, i) => { const x = -4.3 + i * 0.86, y = 5.75 - 0.4 * (1 - Math.pow((i - 5) / 5, 2)); return L(poly([[x - 0.43, y], [x + 0.43, y], [x, y - 0.6]]), [C.coral, C.sun, C.sky, C.plum, C.mint][i % 5]); })),
+      pieceOf(1.2, 0, [L(rect(-2.6, 0, 0.18, 1.5, 0.02), C.wood), L(rect(2.42, 0, 0.18, 1.5, 0.02), C.wood), L(rect(-3, 1.2, 6, 3.1, 0.12), C.wood, 0.03), L(rect(-2.8, 1.4, 5.6, 2.7, 0.06), "#17644c", 0.09), L(rect(-2.5, 1.12, 5, 0.14, 0.04), "#a56d40", 0.16), L(rect(-1.6, 1.24, 0.42, 0.1, 0.03), C.paper, 0.2), L(rect(-1.0, 1.24, 0.3, 0.1, 0.03), C.sun, 0.2)], [{ w: 5, h: 1.15, x: 0, y: 3.35, z: 0.16, draw: txt("1 + 2 = 3", "#fffdf6", 0.86) }, { w: 5, h: 0.95, x: 0, y: 2.1, z: 0.16, draw: txt("a  b  c  d", "#ffd968", 0.9) }]),
+      pieceOf(2.6, -3.9, [L(rect(-0.55, 0, 1.1, 0.16, 0.05), C.wood), L(rect(-0.07, 0.1, 0.14, 0.5, 0.02), C.wood), L(circ(0, 1.45, 0.98), C.sky, 0.04), L(poly([[-0.62, 1.95], [-0.1, 2.15], [0.05, 1.75], [-0.25, 1.45], [-0.55, 1.5]]), C.mint, 0.09), L(poly([[0.1, 1.45], [0.6, 1.6], [0.55, 1.0], [0.25, 0.7], [0.05, 1.05]]), C.mint, 0.09)]),
+      pieceOf(2.6, 3.9, [L(poly([[-0.55, 0.9], [0.55, 0.9], [0.4, 0], [-0.4, 0]]), C.coral, 0.05), ...[-0.55, -0.2, 0.2, 0.55].map((t, i) => L(poly([[-0.1, 0.85], [0.1, 0.85], [t * 1.6 + 0.12, 2.1 + (i % 2) * 0.5], [t * 1.6 - 0.1, 2.0 + (i % 2) * 0.5]]), i % 2 ? C.green : C.mint, 0.02 * i))]),
+      blocks(3.9, 0, [block(-2.1, 0, "c", C.coral, 1.3), block(-0.65, 0, "a", C.plum, 1.3), block(0.8, 0, "t", C.green, 1.3)]),
+      pieceOf(4.6, 3.3, [L(rect(-0.95, 0, 1.9, 0.36, 0.07), C.plum), L(rect(-0.8, 0.37, 1.7, 0.34, 0.07), C.sun), L(rect(-0.62, 0.1, 0.7, 0.1, 0.03), C.paper, 0.05), L(circ(-0.12, 1.06, 0.34), C.coral), L(circ(0.12, 1.06, 0.34), C.coral), L(rect(-0.03, 1.32, 0.06, 0.24, 0.02), C.wood, 0.03)]),
+    ],
+  },
+  admissions: { // the open door
+    wall: (g, w, h) => { fill(g, w, h, "#7fd0f6", "#d9f2fd"); dots(g, w, h * 0.5, "rgba(255,255,255,.2)", w / 26, w / 300); hills(g, w, h, 0.7, "#a9dcc0"); },
+    floor: (g, w, h) => { lawn("#7cc65c", "#88d067")(g, w, h); g.fillStyle = "#f6deb0"; g.beginPath(); g.moveTo(w * 0.41, h * 0.2); g.lineTo(w * 0.59, h * 0.2); g.lineTo(w * 0.72, h); g.lineTo(w * 0.28, h); g.fill(); },
+    pieces: [
+      pieceOf(0.3, 3.4, [L(circ(0, 5, 0.75), C.sun)]), pieceOf(0.4, -3.3, [L(cloud(0, 4.9, 0.9), "#ffffff")]),
+      pieceOf(0.75, 0, [L(rect(-1.4, 0, 2.8, 3.1, 0.05), "#ffd968"), L(rect(-0.9, 1.75, 0.75, 0.6, 0.05), C.sky, 0.05), L(rect(0.15, 1.75, 0.75, 0.6, 0.05), C.coral, 0.05), L(rect(-1.1, 0.7, 2.2, 0.12, 0.03), C.wood, 0.05)]),
+      pieceOf(1.35, 0, [(() => { const s = rect(-4.1, 0, 8.2, 3.5, 0.06); s.holes.push((() => { const q = new THREE.Path(); q.moveTo(-1.05, 0.001); q.lineTo(1.05, 0.001); q.lineTo(1.05, 1.6); q.absarc(0, 1.6, 1.05, 0, Math.PI, false); q.lineTo(-1.05, 0.001); return q; })()); return L(s, C.paper); })(), L(poly([[-4.45, 3.42], [4.45, 3.42], [3.6, 4.5], [-3.6, 4.5]]), C.coral, 0.08), ...[-3.5, 2.1].flatMap((x) => [L(arch(x, 0.9, 1.4, 1.9), C.sky, 0.05), L(rect(x + 0.66, 0.9, 0.08, 1.85, 0.01), C.paper, 0.1), L(rect(x - 0.1, 0.76, 1.6, 0.16, 0.03), C.sun, 0.12)]), L(rect(-1.75, 3.02, 3.5, 0.68, 0.12), C.deep, 0.17)], [{ w: 3.3, h: 0.6, x: 0, y: 3.36, z: 0.24, draw: txt("Welcome", "#ffffff", 0.95) }]),
+      pieceOf(1.75, -1.62, [L(rect(-0.52, 0, 1.04, 2.35, 0.08), C.green), L(rect(-0.36, 1.3, 0.72, 0.8, 0.06), C.mint, 0.05), L(rect(-0.36, 0.25, 0.72, 0.8, 0.06), C.mint, 0.05), L(circ(-0.38, 1.18, 0.07), C.sun, 0.1)]),
+      pieceOf(1.75, 1.62, [L(rect(-0.52, 0, 1.04, 2.35, 0.08), C.green), L(rect(-0.36, 1.3, 0.72, 0.8, 0.06), C.mint, 0.05), L(rect(-0.36, 0.25, 0.72, 0.8, 0.06), C.mint, 0.05), L(circ(0.38, 1.18, 0.07), C.sun, 0.1)]),
+      pieceOf(2.6, -3.9, bush(0.55, C.green, C.mint)), pieceOf(2.6, 3.9, bush(0.55, C.green, C.mint)),
+      pieceOf(4.4, -2.9, bag(C.plum, C.lilac)), pieceOf(4.7, 2.7, bag(C.coral, "#ffb199")), pieceOf(4.3, 4.05, bag(C.sky, "#a9dcf8")),
+    ],
+  },
+  worksheets: { // the desk
+    wall: (g, w, h) => { fill(g, w, h, "#bfe6fb"); dots(g, w, h, "#d8f0fd", w / 16, w / 130); },
+    floor: (g, w, h) => { fill(g, w, h, "#f0b878"); g.strokeStyle = "#e2a560"; g.lineWidth = w / 200; for (let i = 0; i < 7; i++) { g.beginPath(); g.moveTo(0, h * (0.1 + i * 0.15)); g.bezierCurveTo(w * 0.3, h * (0.05 + i * 0.15), w * 0.6, h * (0.17 + i * 0.15), w, h * (0.09 + i * 0.15)); g.stroke(); } },
+    pieces: [
+      pieceOf(1.0, -2.9, sheetOf(C.plum).map((l) => l), [{ w: 1.9, h: 2.2, x: 0, y: 1.35, z: 0.08, draw: trace }]),
+      pieceOf(1.0, 2.9, sheetOf(C.green), [{ w: 1.9, h: 2.2, x: 0, y: 1.35, z: 0.08, draw: shapes }]),
+      pieceOf(1.9, 0, sheetOf(C.coral).map((l) => ({ ...l })), [{ w: 1.9, h: 2.2, x: 0, y: 1.35, z: 0.08, draw: sums }]),
+      pieceOf(0.35, 0, [[-1.4, 4.6, 0.34], [1.5, 4.9, 0.3], [0, 5.3, 0.42], [-3.6, 4.9, 0.3], [3.7, 4.6, 0.34]].map(([x, y, r], i) => L(star(x, y, r), i % 2 ? C.sun : C.coral))),
+      pieceOf(2.6, -4.25, pencil(3.0, C.sun)), pieceOf(2.6, 4.3, pencil(3.5, C.coral)),
+      pieceOf(3.5, 2.6, jar(C.mint, [[-0.3, 2.4, C.coral], [0.05, 2.75, C.plum], [0.36, 2.2, C.sky]])),
+      ...[C.coral, C.sun, C.green, C.sky, C.plum].map((c, i) => pieceOf(4.3 + (i % 2) * 0.15, -3.7 + i * 0.52, [L(rect(-0.2, 0, 0.4, 0.95, 0.04), c), L(poly([[-0.14, 0.94], [0.14, 0.94], [0.06, 1.22], [-0.06, 1.22]]), c), L(rect(-0.2, 0.18, 0.4, 0.09, 0), C.paper, 0.04, 0.02)])),
+      pieceOf(5.45, 0.5, [L(rect(-3.4, 0, 6.8, 0.66, 0.06), C.paper), ...Array.from({ length: 27 }, (_, i) => L(rect(-3.2 + i * 0.245, i % 4 ? 0.46 : 0.3, 0.035, i % 4 ? 0.2 : 0.36, 0), C.navy, 0.05, 0.02))]),
+    ],
+  },
+  contact: { // the map
+    wall: (g, w, h) => { fill(g, w, h, "#6cc7f5", "#d4f0fd"); hills(g, w, h, 0.74, "#a4d9b6", 0.05, 3); },
+    floor: (g, w, h) => { fill(g, w, h, "#bfe5a8"); g.fillStyle = "#a6d98b"; [[0.05, 0.08, 0.25, 0.3], [0.7, 0.55, 0.25, 0.36], [0.06, 0.62, 0.2, 0.3]].forEach(([x, y, a, b]) => { g.beginPath(); g.roundRect(w * x, h * y, w * a, h * b, 20); g.fill(); }); g.strokeStyle = "#5bb8ec"; g.lineWidth = w / 16; g.beginPath(); g.moveTo(w * 0.78, 0); g.bezierCurveTo(w * 0.7, h * 0.3, w * 0.98, h * 0.4, w, h * 0.5); g.stroke(); const road = (lw: number, c: string, dash: number[]) => { g.strokeStyle = c; g.lineWidth = lw; g.setLineDash(dash); g.beginPath(); g.moveTo(0, h * 0.5); g.bezierCurveTo(w * 0.3, h * 0.42, w * 0.6, h * 0.62, w, h * 0.74); g.moveTo(w * 0.42, 0); g.bezierCurveTo(w * 0.4, h * 0.4, w * 0.36, h * 0.7, w * 0.4, h); g.stroke(); }; road(w / 13, "#ffffff", []); road(w / 170, "#ffc22e", [w / 45, w / 60]); },
+    pieces: [
+      pieceOf(0.3, -3.4, [L(circ(0, 5, 0.72), C.sun)]), pieceOf(0.35, 2.6, [L(cloud(0, 5.1, 0.85), "#ffffff")]),
+      pieceOf(0.7, 0, [L(wave(10, [1.3, 1.9, 1.1, 1.6, 1.2, 1.8]), "#4fae6f")]),
+      pieceOf(1.35, 1.7, school(false).map((l) => l), [{ w: 2.9, h: 0.34, x: 0, y: 2.2, z: 0.3, draw: txt("VALENCIA ISLAMIC SCHOOL", "#ffffff", 0.66, C.deep) }]),
+      pieceOf(2.35, -2.3, [L((() => { const s = new THREE.Shape(); s.moveTo(0, 0); s.bezierCurveTo(0.3, 0.9, 1.25, 1.6, 1.25, 2.6); s.absarc(0, 2.6, 1.25, 0, Math.PI, false); s.bezierCurveTo(-1.25, 1.6, -0.3, 0.9, 0, 0); return s; })(), C.coral), L(circ(0, 2.6, 0.56), C.paper, 0.06)]),
+      pieceOf(3.1, 4.2, [L(rect(-0.16, 0, 0.32, 0.5, 0.03), C.ink), L(arch(-0.6, 0.4, 1.2, 1.95), "#d8412f", 0.03), L(rect(-0.36, 1.55, 0.72, 0.13, 0.05), C.ink, 0.09), L(rect(-0.36, 0.75, 0.72, 0.5, 0.05), C.paper, 0.09)]),
+      pieceOf(3.4, -4.3, tree(2.5)),
+      pieceOf(4.4, 1.3, [L(rect(-1.05, 0, 2.1, 1.35, 0.1), C.paper), L(poly([[-1.0, 1.3], [1.0, 1.3], [0, 0.55]]), "#e6eef0", 0.05), L(circ(0, 0.72, 0.2), C.coral, 0.1)]),
+      pieceOf(5.1, -1.6, [L(rect(-0.42, 0, 0.84, 1.25, 0.14), C.navy), L(rect(-0.33, 0.17, 0.66, 0.9, 0.05), "#bfe6fb", 0.05), L(circ(0, 0.62, 0.2), "#25b35a", 0.09)]),
+    ],
+  },
+};

@@ -38,8 +38,8 @@ export function SchoolBook() {
     };
     addEventListener("scroll", read, { passive: true });
     addEventListener("resize", read);
-    import("./stage")
-      .then((m) => m.createStage(c, { reduced, onReady: () => { c.style.opacity = "1"; } }))
+    Promise.all([import("./stage"), import("./scenes")])
+      .then(([m, d]) => m.createStage(c, d.SPREADS, { reduced, onReady: () => { c.style.opacity = "1"; } }))
       .then((s) => { if (dead) { s.dispose(); return; } stage = s; read(); s.open(); })
       .catch(() => { if (!dead) setFlat(true); });
     read();

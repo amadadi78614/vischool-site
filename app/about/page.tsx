@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
-import { PageHero, SectionHead } from "@/components/Section";
-import { IconArrow, IconDoc, IconShield } from "@/components/Icons";
+import { SectionHead } from "@/components/Section";
+import { PaperHero } from "@/components/book/PaperHero";
+import { IconArrow } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "About",
@@ -11,93 +12,69 @@ export const metadata: Metadata = {
 };
 
 const VALUES = [
-  ["Every child is seen", "Each learner is unique and gets individual attention to reach their full potential.", "bg-coral"],
-  ["Academic excellence", "The national CAPS curriculum, taught thoroughly from Grade RR to Grade 3.", "bg-sky"],
-  ["Strong moral values", "Good character, respect and kindness are part of every school day.", "bg-sun"],
-  ["Open to every family", "Islamic Studies is offered as an optional part of the day for Muslim learners.", "bg-plum"],
+  ["Every child is seen", "Each learner is unique and gets individual attention to reach their full potential.", "bg-[#a83c1c] text-white"],
+  ["Academic excellence", "The national CAPS curriculum, taught thoroughly from Grade RR to Grade 3.", "bg-[#175fa6] text-white"],
+  ["Strong moral values", "Good character, respect and kindness are part of every school day.", "bg-sun text-ink"],
+  ["Open to every family", "Islamic Studies is offered as an optional part of the day for Muslim learners.", "bg-[#4d3192] text-white"],
 ] as const;
 
 export default function About() {
   return (
     <>
-      <PageHero
-        eyebrow="About VIS"
+      <PaperHero
+        scene="about"
         title="A nurturing place for young minds to flourish"
         intro="Valencia Islamic School is a registered Foundation Phase school in Valencia Park, Mbombela, for children from Grade RR to Grade 3."
       />
 
-      <section className="pb-24">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="reveal">
-            <div className="sticky top-28 card overflow-hidden">
-              <div className="grid aspect-[4/3] place-items-center bg-forest font-display text-8xl font-semibold text-sun">RM</div>
-              <div className="p-6">
-                <p className="font-display text-2xl font-semibold">{SITE.principal.name}</p>
-                <p className="text-sm text-muted">{SITE.principal.title}</p>
-              </div>
-            </div>
+      <section className="bg-paper py-20 sm:py-28">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 className="text-4xl font-extrabold leading-none sm:text-6xl">Welcome from the principal</h2>
+            <p className="mt-6 text-xl font-bold">{SITE.principal.name}</p>
+            <p className="text-muted">{SITE.principal.title}</p>
           </div>
-          <div className="reveal card p-8 sm:p-12">
-            <span className="eyebrow">Welcome from the principal</span>
-            <div className="mt-5 space-y-5 font-display text-xl leading-relaxed sm:text-2xl">
-              <p>
-                Welcome to Valencia Islamic School. Since our establishment, we have been dedicated to providing a
-                nurturing environment where young minds can flourish.
-              </p>
-              <p>
-                As we expand into the Foundation Phase (Grade R – 3), our commitment remains the same: to offer a balanced
-                education that combines academic excellence with strong moral and Islamic values.
-              </p>
-              <p>
-                We believe that every child is unique and deserves individual attention to reach their full potential.
-              </p>
-            </div>
-            <p className="mt-8 font-semibold">{SITE.principal.name}</p>
-            <p className="text-sm text-muted">{SITE.principal.title}</p>
+          <div className="space-y-6 text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+            <p>
+              Welcome to Valencia Islamic School. Since our establishment, we have been dedicated to providing a
+              nurturing environment where young minds can flourish.
+            </p>
+            <p>
+              As we expand into the Foundation Phase (Grade R – 3), our commitment remains the same: to offer a balanced
+              education that combines academic excellence with strong moral and Islamic values.
+            </p>
+            <p className="font-display font-bold text-forest">
+              We believe that every child is unique and deserves individual attention to reach their full potential.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-paper py-24 sm:py-32">
-        <div className="container-x">
-          <SectionHead eyebrow="What we stand for" title="Our values" />
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map(([t, d, c], i) => (
-              <div key={t} className="reveal card p-7">
-                <div className="flex items-center gap-3">
-                  <span className={`h-3 w-3 rounded-full ${c}`} />
-                  <span className="text-xs font-bold text-muted">0{i + 1}</span>
-                </div>
-                <h3 className="mt-4 text-2xl font-semibold">{t}</h3>
-                <p className="mt-2 text-muted">{d}</p>
-              </div>
-            ))}
-          </div>
+      <section aria-labelledby="values">
+        <h2 id="values" className="sr-only">Our values</h2>
+        <div className="grid sm:grid-cols-2">
+          {VALUES.map(([t, d, c]) => (
+            <div key={t} className={`flex min-h-64 flex-col justify-end p-7 sm:min-h-80 sm:p-12 ${c}`}>
+              <h3 className="text-4xl font-extrabold leading-none sm:text-5xl">{t}</h3>
+              <p className="mt-4 max-w-md text-lg">{d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="py-24 sm:py-32">
-        <div className="container-x">
-          <SectionHead eyebrow="Registration" title="Accreditation" />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {[
-              [IconShield, "Registered", SITE.registration],
-              [IconDoc, "EMIS number", SITE.emis],
-              [IconDoc, "Enterprise number", SITE.enterpriseNo],
-            ].map(([Icon, k, v]) => {
-              const I = Icon as typeof IconShield;
-              return (
-                <div key={k as string} className="reveal card flex items-start gap-4 p-7">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-leaf/10 text-leaf"><I /></span>
-                  <div>
-                    <p className="text-sm font-semibold text-muted">{k as string}</p>
-                    <p className="mt-1 font-display text-xl font-semibold">{v as string}</p>
-                  </div>
+      <section className="py-20 sm:py-28">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHead title="Registration" />
+          <div>
+            <dl className="divide-y divide-ink/15 border-y border-ink/15">
+              {[["Registered", SITE.registration], ["EMIS number", SITE.emis], ["Enterprise number", SITE.enterpriseNo]].map(([k, v]) => (
+                <div key={k} className="grid gap-1 py-5 sm:grid-cols-[12rem_1fr] sm:gap-6">
+                  <dt className="text-muted">{k}</dt><dd className="text-lg font-bold">{v}</dd>
                 </div>
-              );
-            })}
+              ))}
+            </dl>
+            <Link href="/admissions/#enquire" className="btn btn-primary mt-10 !px-7 !py-3.5">Enquire about a place <IconArrow /></Link>
           </div>
-          <Link href="/admissions/#enquire" className="btn btn-primary mt-12">Enquire about a place <IconArrow /></Link>
         </div>
       </section>
     </>

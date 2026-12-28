@@ -120,3 +120,15 @@
 @media (max-width: 639px) { .fan > :nth-child(1) { transform: translate(calc(-50% - 52px), 16px) rotate(-9deg); } .fan > :nth-child(3) { transform: translate(calc(-50% + 52px), 16px) rotate(9deg); } }
 @media (hover: hover) and (min-width: 640px) { .fan:hover > :nth-child(1) { transform: translate(calc(-50% - 104px), 10px) rotate(-14deg); }
 .fan:hover > :nth-child(3) { transform: translate(calc(-50% + 104px), 10px) rotate(14deg); } }
+
+/* ---------- inner page top ---------- */
+.paper-hero { position: relative; color: #fff; padding: 70px 0 2.75rem; overflow: hidden; }
+.paper-hero-art { display: block; width: 100%; height: min(78vw, 46svh); opacity: 0; transition: opacity .5s; cursor: pointer; touch-action: pan-y; }
+.paper-hero-copy { padding-top: .75rem; }
+.paper-hero :focus-visible { outline-color: #fff; }
+@media (min-width: 1024px) {
+  .paper-hero { padding: 0; height: clamp(560px, 88svh, 780px); }
+  .paper-hero-art { position: absolute; top: 0; right: 0; width: 60%; height: 100%; }
+  .paper-hero-copy { height: 100%; display: flex; align-items: center; padding-top: 48px; }
+  .paper-hero-copy > div { width: min(35vw, 30rem); }
+}

@@ -143,6 +143,13 @@ export const WORKSHEETS: Worksheet[] = [
   },
 ];
 
+export const JOIN_STEPS = [
+  ["Send an enquiry", "It takes under a minute and goes straight to the office on WhatsApp or email."],
+  ["The office contacts you", "You get the fees, the places left in your child's grade and a time to visit."],
+  ["Visit the school", "Meet the team, see the classrooms and ask your questions."],
+  ["Enrol", "Complete the application form and hand in your documents to secure the place."],
+] as const;
+
 export const FAQ = [
   {
     q: "Do I have to be Muslim to enrol my child?",

@@ -11,11 +11,11 @@ export function Header() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [dark, setDark] = useState(path === "/");
+  const [dark, setDark] = useState(NAV.some((n) => n.href.replace(/\/$/, "") === path?.replace(/\/$/, "")));
 
   useEffect(() => {
     const on = () => {
-      const book = document.querySelector<HTMLElement>(".book");
+      const book = document.querySelector<HTMLElement>(".book, .paper-hero");
       setDark(!!book && window.scrollY < book.offsetHeight - 76);
       setScrolled(window.scrollY > 8);
     };

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CURRICULUM, DBE_DOCS } from "@/lib/site";
-import { PageHero, SectionHead } from "@/components/Section";
-import { IconArrow, IconBook, IconCheck, IconDoc, IconMoon, IconSpark } from "@/components/Icons";
+import { SectionHead } from "@/components/Section";
+import { PaperHero } from "@/components/book/PaperHero";
+import { IconArrow } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "Academics",
@@ -10,11 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/academics/" },
 };
 
-const TONES = {
-  leaf: { bar: "bg-leaf", soft: "bg-leaf/10", text: "text-leaf", Icon: IconBook },
-  plum: { bar: "bg-plum", soft: "bg-plum/10", text: "text-plum", Icon: IconMoon },
-  sky: { bar: "bg-sky", soft: "bg-sky/10", text: "text-sky", Icon: IconSpark },
-} as const;
+const BAND = { leaf: "bg-[#d9f3df]", plum: "bg-[#e9dcfb]", sky: "bg-[#d5edfb]" } as const;
 
 const ASSESS = [
   ["Oral work", "Speaking, listening, reading aloud and discussion."],
@@ -26,87 +23,63 @@ const ASSESS = [
 export default function Academics() {
   return (
     <>
-      <PageHero
-        eyebrow="Academics"
+      <PaperHero
+        scene="academics"
         title="The CAPS curriculum, taught with care"
-        intro="We follow the National Curriculum and Assessment Policy Statement (CAPS) prescribed by the Department of Basic Education, enriched with our values-based ethos."
+        intro="We follow the national CAPS curriculum prescribed by the Department of Basic Education, enriched with our values-based ethos."
       />
 
-      <section className="pb-24">
-        <div className="container-x space-y-6">
-          {CURRICULUM.map((c, idx) => {
-            const t = TONES[c.tone];
-            return (
-              <article key={c.key} className="reveal card grid overflow-hidden lg:grid-cols-[0.9fr_1.1fr]">
-                <div className={`relative p-8 sm:p-10 ${t.soft}`}>
-                  <span className="font-display text-7xl font-semibold opacity-15">0{idx + 1}</span>
-                  <div className={`mt-2 grid h-12 w-12 place-items-center rounded-2xl bg-white ${t.text} shadow-soft`}>
-                    <t.Icon />
-                  </div>
-                  <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">{c.title}</h2>
-                  <p className="mt-3 text-muted">{c.intro}</p>
+      {CURRICULUM.map((c) => (
+        <section key={c.key} className={`py-16 sm:py-24 ${BAND[c.tone]}`}>
+          <div className="container-x grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <h2 className="text-4xl font-extrabold leading-none sm:text-5xl">{c.title}</h2>
+              <p className="mt-4 max-w-md text-lg text-ink/80">{c.intro}</p>
+            </div>
+            <dl className="divide-y divide-ink/20 border-y border-ink/20">
+              {c.items.map(([k, v]) => (
+                <div key={k} className="py-5">
+                  <dt className="font-display text-2xl font-bold">{k}</dt>
+                  <dd className="mt-1 text-lg text-ink/80">{v}</dd>
                 </div>
-                <ul className="grid content-center gap-4 p-8 sm:p-10">
-                  {c.items.map(([k, v]) => (
-                    <li key={k} className="flex gap-4 rounded-2xl bg-cream p-5">
-                      <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${t.bar} text-white`}>
-                        <IconCheck className="h-4 w-4" />
-                      </span>
-                      <div>
-                        <h3 className="font-sans text-lg font-bold">{k}</h3>
-                        <p className="text-muted">{v}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section className="bg-forest py-24 text-white sm:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="reveal">
-            <span className="eyebrow !text-sun">Assessment</span>
-            <h2 className="mt-3 text-4xl font-semibold sm:text-5xl">How we assess your child</h2>
-            <p className="mt-5 text-lg leading-relaxed text-white/75">
-              In the Foundation Phase, assessment is continuous (CASS). There are no formal exams. Learners are assessed
-              every day through their work in class.
-            </p>
+              ))}
+            </dl>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {ASSESS.map(([k, v], i) => (
-              <div key={k} className="reveal rounded-3xl bg-white/[0.07] p-6 ring-1 ring-white/10">
-                <span className="font-display text-sm text-sun">0{i + 1}</span>
-                <h3 className="mt-2 font-sans text-lg font-bold">{k}</h3>
-                <p className="mt-1 text-sm text-white/70">{v}</p>
+        </section>
+      ))}
+
+      <section className="bg-forest py-20 text-white sm:py-28">
+        <div className="container-x">
+          <h2 className="max-w-3xl text-4xl font-extrabold leading-none sm:text-6xl">No formal exams</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+            In the Foundation Phase, assessment is continuous (CASS). Learners are assessed every day through their work in class.
+          </p>
+          <dl className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {ASSESS.map(([k, v]) => (
+              <div key={k} className="border-t-4 border-sun pt-4">
+                <dt className="font-display text-2xl font-bold">{k}</dt>
+                <dd className="mt-1.5 text-white/85">{v}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      <section className="py-24 sm:py-32">
-        <div className="container-x">
-          <SectionHead
-            eyebrow="For parents and teachers"
-            title="Official curriculum documents"
-            intro="Published by the Department of Basic Education. Links open on the department's website."
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {DBE_DOCS.map((d) => (
-              <a key={d.title} href={d.href} target="_blank" rel="noopener noreferrer"
-                className="reveal card group flex items-center justify-between gap-4 p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
-                <span className="flex items-center gap-4">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-sky/10 text-sky"><IconDoc /></span>
-                  <span className="font-semibold">{d.title}</span>
-                </span>
-                <IconArrow className="h-5 w-5 text-muted transition group-hover:translate-x-1 group-hover:text-ink" />
-              </a>
-            ))}
+      <section className="py-20 sm:py-28">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <SectionHead title="Official curriculum documents" intro="Published by the Department of Basic Education. These links open on government websites." />
+          <div>
+            <ul className="divide-y divide-ink/15 border-y border-ink/15">
+              {DBE_DOCS.map((d) => (
+                <li key={d.title}>
+                  <a href={d.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-16 items-center justify-between gap-4 py-4 text-lg font-semibold hover:text-forest">
+                    {d.title}<IconArrow className="h-5 w-5 shrink-0 transition group-hover:translate-x-1" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link href="/learning-shelf/" className="btn btn-primary mt-10 !px-7 !py-3.5">Worksheets for home practice <IconArrow /></Link>
           </div>
-          <Link href="/learning-shelf/" className="btn btn-primary mt-12">Worksheets for home practice <IconArrow /></Link>
         </div>
       </section>
     </>
