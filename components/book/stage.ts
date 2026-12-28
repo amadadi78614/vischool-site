@@ -10,6 +10,7 @@ const HALF = Math.PI / 2;
 export type Stage = { set: (p: number) => void; open: () => void; dispose: () => void };
 
 export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: boolean; onReady: () => void }): Promise<Stage> {
+  performance.mark("book-start");
   await Promise.all([document.fonts.load('800 40px "Gabarito Variable"'), new Promise((r) => setTimeout(r, 0))]).catch(() => {});
   const small = innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
@@ -149,8 +150,8 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
     renderer.render(scene, cam);
     if (busy && seen) wake(); else last = 0;
   };
-  let first = true, warming = false, odd = false;
-  const wake = () => { if (!raf && seen && !dead && !warming) raf = requestAnimationFrame(tick); };
+  let first = true , odd = false;
+  const wake = () => { if (!raf && seen && !dead) raf = requestAnimationFrame(tick); };
 
   const onPtr = (e: PointerEvent) => { if (e.pointerType !== "mouse" || opts.reduced) return; ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; wake(); };
   const onTap = () => { if (!opts.reduced) { wob = 1; wake(); } };
@@ -161,19 +162,26 @@ export async function createStage(canvas: HTMLCanvasElement, opts: { reduced: bo
   // upload every page and shape now, one spread at a time, so the first scroll does not stall
   size(); pose(0); frame();
   if (raf) { cancelAnimationFrame(raf); raf = 0; }
-  warming = true;
-  for (const m of mats) { const map = (m as THREE.MeshLambertMaterial).map; if (map) { renderer.initTexture(map); await new Promise((r) => setTimeout(r, 0)); } }
-  // Rehearse on the real canvas while it is still hidden: every page upright, then every page half turned.
-  // Rendering to a target instead would prepare a different version of each shader and stall the first scroll.
-  const la = lidA, gl = renderer.getContext(), pixel = new Uint8Array(4); lidA = 1;
-  for (let k = 0; k < N; k++) for (const h of [0, 0.5]) {
-    if (dead || k + h > N - 1) break;
-    cur = k + h; pose(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel); // wait for the graphics chip to finish, now rather than later
-    await new Promise((r) => setTimeout(r, 0));
-  }
-  warming = false; cur = target; lidA = la; pose(0); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+  // Show the first spread as soon as it is ready, then rehearse the rest in the gaps while the visitor reads.
+  // Each rehearsal is drawn into one corner pixel and the real picture is drawn over it before the browser shows either.
+  // (An off-screen target would prepare a different version of each shader and stall the first scroll.)
+  performance.mark("book-built");
+  renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+  performance.mark("book-first");
   opts.onReady(); wake();
+  const rest = () => new Promise<void>((r) => ("requestIdleCallback" in window ? requestIdleCallback(() => r(), { timeout: 400 }) : setTimeout(r, 60)));
+  const rehearse = async () => {
+    await new Promise((r) => setTimeout(r, opts.reduced ? 200 : 1700)); // let the book finish opening
+    for (const k of [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6]) {
+      await rest(); if (dead) return;
+      if (opening && lidA < 1) continue;
+      const c = cur, sz = renderer.getDrawingBufferSize(new THREE.Vector2()), pr = renderer.getPixelRatio();
+      cur = k; pose(0); renderer.setViewport(0, 0, 2 / pr, 2 / pr); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+      cur = c; pose(performance.now()); renderer.setViewport(0, 0, sz.x / pr, sz.y / pr); renderer.shadowMap.needsUpdate = true; renderer.render(scene, cam);
+    }
+    performance.mark("book-all");
+  };
+  void rehearse();
 
   return {
     set: (p) => { target = Math.min(N - 1, Math.max(0, p)); wake(); },
