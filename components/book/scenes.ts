@@ -187,7 +187,7 @@ const sums: Print["draw"] = (g, w, h) => { g.fillStyle = C.navy; g.textAlign = "
 const trace: Print["draw"] = (g, w, h) => { g.font = font(h * 0.36, 700); g.textAlign = "center"; g.textBaseline = "middle"; ["Aa", "Bb"].forEach((t, i) => { const y = h * (0.25 + i * 0.48); g.fillStyle = i ? "#d9c6f5" : C.plum; g.fillText(t, w / 2, y); g.fillStyle = "#c9d2d6"; g.fillRect(w * 0.06, y + h * 0.17, w * 0.88, h * 0.012); }); };
 const shapes: Print["draw"] = (g, w, h) => { const r = h * 0.15; [[0.27, 0.24, C.coral, 0], [0.73, 0.24, C.sky, 1], [0.27, 0.72, C.green, 2], [0.73, 0.72, C.sun, 0]].forEach(([x, y, c, k]) => { g.strokeStyle = c as string; g.lineWidth = h * 0.03; g.beginPath(); const X = w * (x as number), Y = h * (y as number); if (k === 0) g.arc(X, Y, r, 0, 7); else if (k === 1) g.rect(X - r, Y - r, r * 2, r * 2); else { g.moveTo(X, Y - r); g.lineTo(X + r, Y + r); g.lineTo(X - r, Y + r); g.closePath(); } g.stroke(); }); };
 
-export const PAGES: Record<"about" | "academics" | "admissions" | "worksheets" | "contact", Spread> = {
+export const PAGES: Record<"about" | "academics" | "admissions" | "worksheets" | "contact" | "court", Spread> = {
   about: { // the school's tree, full size
     wall: (g, w, h) => { fill(g, w, h, "#ffd873", "#fff1c4"); g.save(); g.translate(w / 2, h * 0.5); g.fillStyle = "rgba(255,255,255,.38)"; for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.beginPath(); g.moveTo(0, 0); g.lineTo(w, -w * 0.08); g.lineTo(w, w * 0.08); g.fill(); } g.restore(); hills(g, w, h, 0.76, "#a9dcab", 0.04, 1); },
     floor: (g, w, h) => { lawn("#6fc067", "#7bca70")(g, w, h); g.fillStyle = "#5bad58"; g.beginPath(); g.ellipse(w / 2, h * 0.28, w * 0.27, h * 0.14, 0, 0, 7); g.fill(); },
@@ -250,6 +250,20 @@ export const PAGES: Record<"about" | "academics" | "admissions" | "worksheets" |
       pieceOf(3.4, -4.3, tree(2.5)),
       pieceOf(4.4, 1.3, [L(rect(-1.05, 0, 2.1, 1.35, 0.1), C.paper), L(poly([[-1.0, 1.3], [1.0, 1.3], [0, 0.55]]), "#e6eef0", 0.05), L(circ(0, 0.72, 0.2), C.coral, 0.1)]),
       pieceOf(5.1, -1.6, [L(rect(-0.42, 0, 0.84, 1.25, 0.14), C.navy), L(rect(-0.33, 0.17, 0.66, 0.9, 0.05), "#bfe6fb", 0.05), L(circ(0, 0.62, 0.2), "#25b35a", 0.09)]),
+    ],
+  },
+  court: { // the multi-purpose court, still being built
+    wall: (g, w, h) => { fill(g, w, h, "#57bdf2", "#d4f0fd"); dots(g, w, h * 0.5, "rgba(255,255,255,.18)", w / 26, w / 300); hills(g, w, h, 0.72, "#a9dcc0", 0.04, 1); },
+    floor: (g, w, h) => { fill(g, w, h, "#8fd06a"); g.fillStyle = "#1f78c4"; g.fillRect(w * 0.07, h * 0.12, w * 0.86, h * 0.74); g.fillStyle = "#e8643f"; g.fillRect(w * 0.13, h * 0.2, w * 0.74, h * 0.58); g.strokeStyle = "#fff"; g.lineWidth = w / 130; g.strokeRect(w * 0.13, h * 0.2, w * 0.74, h * 0.58); g.beginPath(); g.moveTo(w * 0.5, h * 0.2); g.lineTo(w * 0.5, h * 0.78); g.stroke(); g.beginPath(); g.ellipse(w * 0.5, h * 0.49, w * 0.085, h * 0.125, 0, 0, 7); g.stroke(); g.strokeStyle = "#ffd94f"; g.beginPath(); g.ellipse(w * 0.13, h * 0.49, w * 0.14, h * 0.2, 0, -Math.PI / 2, Math.PI / 2); g.stroke(); g.setLineDash([w / 50, w / 60]); g.beginPath(); g.ellipse(w * 0.87, h * 0.49, w * 0.14, h * 0.2, 0, Math.PI / 2, Math.PI * 1.5); g.stroke(); },
+    pieces: [
+      pieceOf(0.12, 3.2, [L(circ(0, 5.1, 0.8), C.sun)]), pieceOf(0.35, -2.6, [L(cloud(0, 5, 0.9), "#ffffff")]),
+      pieceOf(0.65, 0, [L(wave(10, [1.7, 1.2, 1.9, 1.3, 2.0, 1.5]), "#4fae6f")]),
+      pieceOf(1.05, 0, [...Array.from({ length: 8 }, (_, i) => L(rect(-4.55 + i * 1.3, 0, 0.1, 2.5, 0.02), "#0d5a40", 0.03)), ...[0.45, 1.05, 1.65, 2.25].map((y) => L(rect(-4.55, y, 9.2, 0.07, 0.01), "#1c8a5c"))]),
+      pieceOf(1.9, -0.1, [L(rect(-1.75, 0, 0.16, 1.5, 0.02), C.wood), L(rect(1.6, 0, 0.16, 1.5, 0.02), C.wood), L(rect(-2.15, 1.25, 4.3, 1.75, 0.14), C.sun, 0.06), L(rect(-2.02, 1.38, 4.04, 1.49, 0.1), C.ink, 0.1)], [{ w: 3.8, h: 0.62, x: 0, y: 2.45, z: 0.17, draw: txt("Our new court", "#ffffff", 0.86) }, { w: 3.8, h: 0.52, x: 0, y: 1.8, z: 0.17, draw: txt("Being built now", "#ffc22e", 0.84) }]),
+      pieceOf(2.4, 3.5, [L(rect(-1.15, 0.35, 1.5, 0.75, 0.1), C.sun, 0.04), L(rect(-0.95, 1.05, 0.95, 0.95, 0.08), C.sun, 0.02), L(rect(-0.82, 1.18, 0.7, 0.6, 0.05), "#bfe6fb", 0.08), L(rect(-1.05, 1.95, 1.15, 0.13, 0.04), C.ink, 0.04), L(circ(-0.72, 0.42, 0.42), C.ink, 0.1), L(circ(-0.72, 0.42, 0.17), "#c9d2d6", 0.15), L(circ(0.72, 0.55, 0.55), "#8c9aa3", 0.1), L(circ(0.72, 0.55, 0.2), C.ink, 0.15)]),
+      pieceOf(2.6, -3.9, [L(rect(-0.09, 0, 0.18, 3.1, 0.03), "#d9e2e6"), L(rect(-0.6, 2.65, 1.2, 0.12, 0.05), C.coral, 0.1), ...Array.from({ length: 6 }, (_, i) => L(poly([[-0.52 + i * 0.19, 2.65], [-0.47 + i * 0.19, 2.65], [-0.27 + i * 0.11, 1.95], [-0.31 + i * 0.11, 1.95]]), C.paper, 0.1))]),
+      ...([[-3.3, 5.0], [-1.7, 5.25], [2.0, 5.2], [3.7, 4.9]] as [number, number][]).map(([x, d]) => pieceOf(d, x, [L(rect(-0.42, 0, 0.84, 0.13, 0.04), "#ff7a2f"), L(poly([[-0.3, 0.12], [0.3, 0.12], [0.08, 0.95], [-0.08, 0.95]]), "#ff7a2f", 0.02), L(poly([[-0.22, 0.4], [0.22, 0.4], [0.16, 0.62], [-0.16, 0.62]]), C.paper, 0.07, 0.02)])),
+      pieceOf(4.5, 0.4, [L(circ(0, 0.5, 0.5), "#ff8a3c"), L(rect(-0.48, 0.47, 0.96, 0.06, 0), C.ink, 0.05), L(rect(-0.03, 0.02, 0.06, 0.96, 0), C.ink, 0.05)]),
     ],
   },
 };

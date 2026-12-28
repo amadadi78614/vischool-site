@@ -65,7 +65,7 @@ export function SchoolBook() {
             </div>
             <h1 className="mt-3 text-[2.3rem] font-extrabold leading-[0.96] sm:mt-5 sm:text-6xl lg:text-[3.6rem] xl:text-[4rem]">Nurturing minds, building character</h1>
             <p className="mt-3 max-w-md text-base leading-relaxed text-white/85 sm:mt-5 sm:text-lg">
-              A Foundation Phase school for Grade RR to Grade 3 in Valencia Park, Mbombela. The CAPS curriculum, with optional Islamic Studies.
+              A school for Grade RR to Grade 3 in Valencia Park, Mbombela. The CAPS curriculum from Grade R, with optional Islamic Studies.
             </p>
             <div className="mt-5 flex flex-wrap gap-2.5 sm:mt-7">
               <Link href="/admissions/#enquire" className="btn btn-sun">Enquire for {SITE.admissionsYear} <IconArrow /></Link>

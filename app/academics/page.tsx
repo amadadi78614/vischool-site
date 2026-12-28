@@ -4,10 +4,12 @@ import { CURRICULUM, DBE_DOCS } from "@/lib/site";
 import { SectionHead } from "@/components/Section";
 import { PaperHero } from "@/components/book/PaperHero";
 import { IconArrow } from "@/components/Icons";
+import { GradeSteps } from "@/components/GradeSteps";
+import { CourtNews } from "@/components/CourtNews";
 
 export const metadata: Metadata = {
   title: "Academics",
-  description: "CAPS Foundation Phase curriculum for Grade RR to Grade 3: Mathematics, English Home Language and Life Skills, with optional Islamic Studies and holistic development.",
+  description: "What children learn from Grade RR to Grade 3, with the CAPS curriculum from Grade R: Mathematics, English Home Language and Life Skills, with optional Islamic Studies and holistic development.",
   alternates: { canonical: "/academics/" },
 };
 
@@ -25,9 +27,11 @@ export default function Academics() {
     <>
       <PaperHero
         scene="academics"
-        title="The CAPS curriculum, taught with care"
-        intro="We follow the national CAPS curriculum prescribed by the Department of Basic Education, enriched with our values-based ethos."
+        title="From Grade RR to Grade 3, step by step"
+        intro="Grade RR gets children ready for school. From Grade R we follow the national CAPS curriculum, enriched with our values-based ethos."
       />
+
+      <GradeSteps />
 
       {CURRICULUM.map((c) => (
         <section key={c.key} className={`py-16 sm:py-24 ${BAND[c.tone]}`}>
@@ -47,6 +51,8 @@ export default function Academics() {
           </div>
         </section>
       ))}
+
+      <CourtNews />
 
       <section className="bg-forest py-20 text-white sm:py-28">
         <div className="container-x">

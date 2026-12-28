@@ -8,18 +8,18 @@ import { SITE, fullAddress } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} | Foundation Phase School in Mbombela (Grade RR – 3)`,
+    default: `${SITE.name} | Grade RR to Grade 3 in Mbombela`,
     template: `%s | ${SITE.name}`,
   },
   description:
-    "Valencia Islamic School is a registered Foundation Phase school in Valencia Park, Mbombela. CAPS curriculum for Grade RR to Grade 3, with optional Islamic Studies. Admissions open.",
-  keywords: ["Valencia Islamic School", "Foundation Phase school Mbombela", "Grade R Nelspruit", "Grade 1 Mbombela", "Islamic school Nelspruit", "CAPS school Valencia Park"],
+    "Valencia Islamic School is a registered school in Valencia Park, Mbombela, for Grade RR to Grade 3. CAPS curriculum from Grade R, with optional Islamic Studies. Admissions open.",
+  keywords: ["Valencia Islamic School", "Foundation Phase school Mbombela", "Grade RR Nelspruit", "Grade R Nelspruit", "Grade 1 Mbombela", "Islamic school Nelspruit", "CAPS school Valencia Park"],
   openGraph: {
     type: "website",
     locale: "en_ZA",
     siteName: SITE.name,
     title: `${SITE.name} — ${SITE.tagline}`,
-    description: "Foundation Phase (Grade RR – 3) in Valencia Park, Mbombela. CAPS curriculum with optional Islamic Studies.",
+    description: "Grade RR to Grade 3 in Valencia Park, Mbombela. CAPS curriculum from Grade R, with optional Islamic Studies.",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: { card: "summary_large_image" },
@@ -50,7 +50,7 @@ const jsonLd = {
     { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "07:30", closes: "14:00" },
     { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "07:30", closes: "14:00" },
   ],
-  description: `Foundation Phase school (Grade RR – 3) at ${fullAddress}.`,
+  description: `School for Grade RR to Grade 3 at ${fullAddress}.`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

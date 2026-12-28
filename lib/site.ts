@@ -41,6 +41,16 @@ export const TERMS: [string, string][] = [
 // Weekdays inside a term on which school is closed.
 export const CLOSED = ["2027-04-26", "2027-04-27", "2027-06-16", "2027-08-09"];
 
+// The five grades. "turns" is the age the child reaches by 30 June of the year they start.
+// CAPS, the national school curriculum, begins at Grade R; Grade RR is the year before it.
+export const GRADES = [
+  { name: "Grade RR", turns: 4, line: "The year before Grade R. Children get ready for school.", color: "#ffc22e", dark: false },
+  { name: "Grade R", turns: 5, line: "The first year of the national CAPS curriculum.", color: "#ff8f6e", dark: false },
+  { name: "Grade 1", turns: 6, line: "Mathematics, English Home Language and Life Skills.", color: "#7cc9f2", dark: false },
+  { name: "Grade 2", turns: 7, line: "The same three subjects, one step further.", color: "#8fd9a3", dark: false },
+  { name: "Grade 3", turns: 8, line: "The last year of the Foundation Phase, and of our school.", color: "#c9b0f3", dark: false },
+] as const;
+
 export const NAV = [
   { href: "/", label: "Home" },
   { href: "/about/", label: "About" },
@@ -63,10 +73,10 @@ export function mailLink(subject: string, body: string) {
 export const CURRICULUM = [
   {
     key: "caps",
-    title: "Foundation Phase (Grade R – 3)",
+    title: "Foundation Phase, Grade R to Grade 3",
     tone: "leaf",
     intro:
-      "We follow the National Curriculum and Assessment Policy Statement (CAPS) prescribed by the Department of Basic Education.",
+      "Grade R to Grade 3 follow the National Curriculum and Assessment Policy Statement (CAPS) prescribed by the Department of Basic Education. Grade RR comes before it and gets children ready for Grade R.",
     items: [
       ["Mathematics", "Number sense, patterns and problem-solving."],
       ["Home Language (English)", "Reading, phonics, handwriting and listening skills."],
@@ -153,19 +163,19 @@ export const JOIN_STEPS = [
 export const FAQ = [
   {
     q: "Do I have to be Muslim to enrol my child?",
-    a: "No. VIS follows the national CAPS curriculum. Islamic Studies is an optional part of the day that families choose for Muslim learners.",
+    a: "No. Grade R to Grade 3 follow the national CAPS curriculum. Islamic Studies is an optional part of the day that families choose for Muslim learners.",
   },
   {
     q: "Which grades do you offer?",
-    a: "Grade RR, Grade R and Grades 1 to 3 (the Foundation Phase).",
+    a: "Five grades: Grade RR, Grade R, Grade 1, Grade 2 and Grade 3. Grade RR is the year before the national curriculum starts. Grade R to Grade 3 are the Foundation Phase.",
   },
   {
     q: "How old must my child be?",
-    a: "By national policy, a child entering Grade R must turn five by 30 June of the year of admission, and a child entering Grade 1 must turn six by 30 June. Use the grade finder on the Admissions page to check.",
+    a: "For Grade RR we look for children who turn four by 30 June of the year they start. By national policy, a child entering Grade R must turn five by 30 June of the year of admission, and a child entering Grade 1 must turn six by 30 June. Use the grade finder on the Admissions page to check.",
   },
   {
-    q: "Do Foundation Phase learners write exams?",
-    a: "No formal exams. Assessment is continuous (CASS): oral work, practical tasks and written activities every day, with a formal report card at the end of each term.",
+    q: "Do learners write exams?",
+    a: "There are no formal exams in the Foundation Phase. Assessment is continuous (CASS): oral work, practical tasks and written activities every day, with a formal report card at the end of each term.",
   },
   {
     q: "What are the school fees?",

@@ -148,3 +148,11 @@
   .paper-hero-copy { height: 100%; display: flex; align-items: center; padding-top: 48px; }
   .paper-hero-copy > div { width: min(35vw, 30rem); }
 }
+
+/* ---------- grades as rising steps ---------- */
+.steps { display: grid; gap: 10px; padding-bottom: 5rem; }
+.steps li { border-radius: 1.4rem; padding: 1.4rem 1.5rem; margin-left: calc(var(--n) * 4.5%); }
+@media (min-width: 1024px) {
+  .steps { grid-template-columns: repeat(5, 1fr); align-items: end; gap: 8px; padding-bottom: 0; }
+  .steps li { margin-left: 0; border-radius: 1.4rem 1.4rem 0 0; padding: 1.5rem 1.25rem; min-height: calc(220px + var(--n) * 46px); }
+}

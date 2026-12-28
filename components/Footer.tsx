@@ -12,7 +12,7 @@ export function Footer() {
         <div className="md:col-span-4">
           <Logo light />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
-            A Foundation Phase school in Valencia Park, Mbombela. CAPS curriculum with optional Islamic Studies.
+            A school for Grade RR to Grade 3 in Valencia Park, Mbombela. CAPS curriculum from Grade R, with optional Islamic Studies.
           </p>
         </div>
 

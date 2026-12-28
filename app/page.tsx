@@ -3,6 +3,8 @@ import { CURRICULUM, JOIN_STEPS, SITE, fullAddress } from "@/lib/site";
 import { GradeFinder } from "@/components/GradeFinder";
 import { SchoolBook } from "@/components/book/SchoolBook";
 import { WorksheetFan } from "@/components/home/WorksheetFan";
+import { GradeSteps } from "@/components/GradeSteps";
+import { CourtNews } from "@/components/CourtNews";
 import { IconArrow, IconPhone } from "@/components/Icons";
 
 const TINT = { leaf: "bg-[#d9f3df]", plum: "bg-[#e9dcfb]", sky: "bg-[#d5edfb]" } as const;
@@ -20,6 +22,8 @@ export default function Home() {
         </div>
       </section>
 
+      <GradeSteps />
+
       <section className="py-20 sm:py-28">
         <div className="container-x grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
@@ -33,7 +37,7 @@ export default function Home() {
       <section className="bg-paper py-20 sm:py-28">
         <div className="container-x">
           <h2 className="max-w-3xl text-4xl font-extrabold leading-none sm:text-6xl">What your child learns</h2>
-          <p className="mt-4 max-w-2xl text-lg text-muted">Every child follows the national CAPS curriculum. Families can add Islamic Studies, and every learner gets sport, computers and outings.</p>
+          <p className="mt-4 max-w-2xl text-lg text-muted">Grade RR gets children ready for school, and the national CAPS curriculum starts in Grade R. Families can add Islamic Studies, and every learner gets sport, computers and outings.</p>
           <div className="mt-12 grid gap-4 lg:grid-cols-2">
             {CURRICULUM.map((c, i) => (
               <article key={c.key} className={`rounded-xl2 p-7 sm:p-9 ${TINT[c.tone]} ${i === 0 ? "lg:col-span-2" : ""}`}>
@@ -49,6 +53,8 @@ export default function Home() {
           <Link href="/academics/" className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-forest underline-offset-4 hover:underline">The full curriculum and how we assess <IconArrow /></Link>
         </div>
       </section>
+
+      <CourtNews />
 
       <section className="bg-forest py-20 text-white sm:py-28">
         <div className="container-x">

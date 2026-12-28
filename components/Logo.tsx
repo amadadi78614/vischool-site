@@ -43,7 +43,7 @@ export function Logo({ light = false }: { light?: boolean }) {
           Valencia Islamic School
         </span>
         <span className={`block text-[0.6rem] font-bold uppercase tracking-[0.14em] sm:text-[0.68rem] sm:tracking-[0.18em] ${light ? "text-sun" : "text-leaf"}`}>
-          Foundation Phase · Grade RR – 3
+          Grade RR to Grade 3
         </span>
       </span>
     </span>

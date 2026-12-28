@@ -46,7 +46,7 @@ export function WorksheetFan() {
       <div className="relative grid gap-12 lg:grid-cols-2 lg:items-center">
         <div>
           <h2 className="text-4xl font-extrabold leading-none sm:text-6xl">Practice at home with our teachers&apos; worksheets</h2>
-          <p className="mt-4 text-lg text-muted">Printable worksheets for Grade RR to Grade 3, made by VIS teachers and aligned to CAPS. R10 each.</p>
+          <p className="mt-4 text-lg text-muted">Printable worksheets for Grade RR to Grade 3, made by VIS teachers. R10 each.</p>
           <Link href="/learning-shelf/" className="btn btn-primary mt-8">Browse worksheets <IconArrow /></Link>
         </div>
         <div className="fan relative mx-auto h-64 w-full max-w-sm sm:h-80">

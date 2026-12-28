@@ -4,7 +4,7 @@ import { Shelf } from "@/components/Shelf";
 
 export const metadata: Metadata = {
   title: "Worksheets",
-  description: "Printable CAPS-aligned worksheets for Grade RR to Grade 3, made by Valencia Islamic School teachers. R10 each.",
+  description: "Printable worksheets for Grade RR to Grade 3, made by Valencia Islamic School teachers. R10 each.",
   alternates: { canonical: "/learning-shelf/" },
 };
 
@@ -20,7 +20,7 @@ export default function LearningShelf() {
       <PaperHero
         scene="worksheets"
         title="Worksheets made by our teachers"
-        intro="Printable practice for Grade RR to Grade 3, aligned to CAPS. R10 each."
+        intro="Printable practice for Grade RR to Grade 3. R10 each."
       >
         <a href="#shelf" className="btn btn-sun mt-6">See the worksheets</a>
       </PaperHero>

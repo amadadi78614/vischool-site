@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Stage } from "./stage";
 
-type Scene = "about" | "academics" | "admissions" | "worksheets" | "contact";
-const BG: Record<Scene, string> = { about: "#0b5e43", academics: "#175fa6", admissions: "#a83c1c", worksheets: "#a12a60", contact: "#0b6563" };
+type Scene = "about" | "academics" | "admissions" | "worksheets" | "contact" | "court";
+const BG: Record<Scene, string> = { about: "#0b5e43", academics: "#175fa6", admissions: "#a83c1c", worksheets: "#a12a60", contact: "#0b6563", court: "#175fa6" };
 
 /** Top of every inner page: a pop-up scene on that page's own colour. */
 export function PaperHero({ scene, title, intro, children }: { scene: Scene; title: string; intro: string; children?: ReactNode }) {

@@ -7,13 +7,13 @@ import { IconArrow } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Valencia Islamic School: a registered Foundation Phase school in Valencia Park, Mbombela, led by Mrs. R. Mahomed.",
+  description: "About Valencia Islamic School: a registered school for Grade RR to Grade 3 in Valencia Park, Mbombela, led by Mrs. R. Mahomed.",
   alternates: { canonical: "/about/" },
 };
 
 const VALUES = [
   ["Every child is seen", "Each learner is unique and gets individual attention to reach their full potential.", "bg-[#a83c1c] text-white"],
-  ["Academic excellence", "The national CAPS curriculum, taught thoroughly from Grade RR to Grade 3.", "bg-[#175fa6] text-white"],
+  ["Academic excellence", "A steady path from Grade RR to Grade 3, with the national CAPS curriculum from Grade R.", "bg-[#175fa6] text-white"],
   ["Strong moral values", "Good character, respect and kindness are part of every school day.", "bg-sun text-ink"],
   ["Open to every family", "Islamic Studies is offered as an optional part of the day for Muslim learners.", "bg-[#4d3192] text-white"],
 ] as const;
@@ -24,7 +24,7 @@ export default function About() {
       <PaperHero
         scene="about"
         title="A nurturing place for young minds to flourish"
-        intro="Valencia Islamic School is a registered Foundation Phase school in Valencia Park, Mbombela, for children from Grade RR to Grade 3."
+        intro="Valencia Islamic School is a registered school in Valencia Park, Mbombela, for children from Grade RR to Grade 3."
       />
 
       <section className="bg-paper py-20 sm:py-28">
